@@ -1,0 +1,8 @@
+{
+  "description": "A dynamic law books store for KLR Law Publishers with customer shopping, accounts, orders, and an Admin CMS panel.",
+  "entry": "client/dist/index.html",
+  "name": "KLR Law Publishers Store",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "klr-law-publishers-store"
+}

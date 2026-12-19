@@ -1,0 +1,1 @@
+ALTER TABLE books ADD COLUMN demo integer NOT NULL DEFAULT 0;

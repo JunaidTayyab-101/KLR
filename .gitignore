@@ -1,0 +1,50 @@
+# Dependencies and package caches
+node_modules/
+.bun-cache/
+
+# Build output and caches
+dist/
+client/dist/
+client/dist-cvm/
+server/dist/
+.space-build/
+.space-build-cvm/
+*.tsbuildinfo
+.tsbuildinfo*
+
+# Database files and records (never commit live data)
+app.db
+app.db-wal
+app.db-shm
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Uploaded files / blob storage
+blobs/
+
+# Secrets and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+*secret*
+
+# Muse artifact runtime metadata and audit output
+.harness/
+audits/
+.xmds-icon
+icon.webp
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
