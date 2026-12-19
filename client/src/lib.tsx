@@ -185,7 +185,7 @@ export function Seal({ size = 260 }: { size?: number }) {
 export function BookCover({ book, large = false, compact = false }: { book: Book; large?: boolean; compact?: boolean }) {
   const coverUrl = demoCoverUrl(book.imageRef) ?? book.imageUrl;
   if (coverUrl) {
-    return <img src={coverUrl} alt={`Cover of ${book.title}`} className="h-full w-full object-cover" loading="lazy" />;
+    return <img src={coverUrl} alt={`Cover of ${book.title}`} className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" />;
   }
   if (compact) {
     return (
@@ -226,7 +226,7 @@ export function BookCard({ book, wished, onOpen, onAdd, onWish }: {
 }) {
   const out = !book.unlimited && book.stock <= 0;
   return (
-    <article className="flex h-full flex-col border border-[var(--rule)] bg-[var(--paper3)]">
+    <article className="group flex h-full flex-col border border-[var(--rule)] bg-[var(--paper3)]">
       <div className="relative">
         <button type="button" onClick={onOpen} aria-label={`View ${book.title}`} className="block aspect-[7/10] w-full cursor-pointer overflow-hidden p-0">
           <BookCover book={book} />

@@ -411,7 +411,7 @@ function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-[60] bg-[var(--paper)] pt-safe">
+    <header className="relative z-[60] bg-[var(--paper)] pt-safe md:sticky md:top-0">
       {s.announcement && (
         <div className="border-b border-[var(--rule)] bg-[var(--strip-bg)] px-4 py-2 text-center">
           <p className="label-sm break-words leading-[1.8] text-[var(--strip-fg)]">{s.announcement}</p>
@@ -695,7 +695,7 @@ function Footer() {
 function BookGrid({ books }: { books: Book[] }) {
   const shop = useShop();
   return (
-    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
       {books.map((b) => (
         <BookCard key={b.id} book={b} wished={shop.wishlist.includes(b.id)}
           onOpen={() => shop.openBook(b.id)}
