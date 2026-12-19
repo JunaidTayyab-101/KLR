@@ -1,141 +1,132 @@
-# KLR Law Publishers Store
+# KLR Law Publishers — Store + Admin Panel
 
-A dynamic, single-brand online bookstore for **KLR Law Publishers** (established
-1982) — civil & criminal law publications, law reports & journals, judicial
-examination preparation, textbooks, eBooks, bare acts and reference books.
-
-Design: Ivory Minimal Luxury — ivory paper, burgundy and brass, Cormorant
-Garamond / Libre Baskerville / Libre Franklin type, sharp corners, light and
-dark mode. Fully responsive (phone, tablet, desktop). On mobile the navbar
-shows only the categories that fit in one line plus **More**; tapping More
-reveals the rest. Clicking any category opens that category's products page
-directly.
+Dynamic single-brand store for KLR Law Publishers (established 1982, Civil &
+Criminal Law Publications), Design 2 "Ivory Minimal Luxury" (ivory / burgundy /
+brass). React + Vite frontend, Node.js + Express backend API, Supabase
+database/auth/storage, deployed on Vercel as two projects.
 
 ## Features
 
-### Storefront
-- Homepage: tight masthead under the navbar, hero, publisher facts strip,
-  featured/latest books, shop-by-category index, heritage, environment,
-  collection and in-house printing sections
-- Catalogue with search, category filter, availability and price filters,
-  sorting (newest, price, title)
-- Book detail page: medium cover image, price/compare-at price, stock state,
-  quantity picker capped by stock, Add to Cart, Buy Now, Wishlist
-- Cart and checkout with order summary
-- Customer accounts: register, sign in (persistent session), sign out
-- Checkout requires an account before an order can be submitted
-- Cash on Delivery; Online Payment shows disabled/"Coming soon" until Admin
-  enables it in Settings (never selectable while not real)
-- No coupon feature anywhere
-- My Orders with order tracking timeline, cancel order (New/Processing, with
-  reason), return/refund requests for delivered orders
-- Wishlist
-- Exact stock rule, enforced on the server with running deduction:
-  stock 5, order 3 → 2 left; a further order of 3 is refused; order of 2 → 0;
-  stock 0 takes no orders. A per-book "Unlimited orders" toggle exists only
-  where Admin sets it. Cancelling restores stock exactly once.
-- Prices in PKR (Rs.)
+- Storefront: masthead + navbar with categories as separate items opening that
+  category's products page directly (mobile shows the categories that fit plus
+  "More"), search / filter / sort, book detail, compact equal-height cards,
+  dark & light mode, cart, wishlist, Buy Now.
+- Accounts: Supabase Auth sign-up/sign-in with persistent login. An account is
+  required before an order can be placed.
+- Checkout: Cash on Delivery; Online Payment shown disabled/"Coming soon"
+  until Admin enables it (server refuses it while disabled). No coupon feature.
+- Orders: confirmation with order number, My Orders, order history, tracking
+  timeline, cancel with reason, return/refund request on delivered orders.
+- Exact stock rule, enforced on the server and in the database RPC: running
+  deduction (stock 5, order 3 → 2 left; next order of 3 refused; order of 2 →
+  0; stock 0 takes no orders), duplicate cart lines aggregated, per-book
+  "unlimited orders" toggle, cancel restores stock exactly once.
+- Admin Panel (link only in the store footer): dashboard stats, books and
+  categories CRUD with image upload, orders (forward status flow, cancel with
+  reason, delivery estimate/message), return/refund approve/reject/mark paid,
+  customers, CMS content (announcement, hero, heritage, environment, printing,
+  footer, logo, store name), settings (contact details Admin adds, delivery
+  charge / free-delivery threshold, COD and online payment on/off, password
+  change).
+- Demo catalogue: 10 categories / 50 demo books (Demo-tagged in Admin only,
+  photos bundled in `client/src/assets/covers/`). Admin can edit or delete
+  them and add real books.
 
-### Admin Panel / CMS
-- Admin link appears only in the footer; Admin has its own shell/sidebar
-- First open: create the Admin password, then password sign-in;
-  password changeable in Settings
-- Dashboard, Books (add/edit/delete, cover upload or image URL, price,
-  compare-at price, stock, unlimited toggle, featured/latest, active),
-  Categories (add/edit/delete), Orders (New/Processing/Shipped/Delivered/
-  Cancelled, status updates, cancel with reason, delivery estimate/message),
-  Returns/Refunds (approve/reject/refund paid), Customers
-- CMS content editing: announcement, hero, heritage, environment, printing,
-  footer, logo and store name — every change reflects on the storefront
-  immediately
-- Settings: contact details, delivery charge/threshold, payment methods on/off
-- Demo data is tagged "Demo" in Admin only; Admin can rename, edit or delete
-  demo books/categories and replace them with real ones
-
-### Demo catalogue (seeded once)
-On first load of an empty database the store seeds 10 categories and 50 demo
-books (5 per category, author "KLR Editorial", varied Rs. prices and stock,
-including low-stock and sold-out examples), each with its own book-cover photo
-under `client/src/assets/covers/`. Seeding is guarded by a flag in the
-settings table, so deleting demo books never reseeds them, and Admin data,
-settings and password are never overwritten.
-
-## Tech stack
-
-- React 19 + TypeScript client (`client/`), Tailwind CSS v4
-- Typed server actions (`server/src/actions.ts`) — the only client-to-server
-  boundary; Drizzle schema in `server/src/schema.ts`
-- SQLite database via Drizzle migrations (`drizzle/`)
-- Bun package manager / bundler
-- Built as a Muse web artifact ("space"): `space.json` describes the artifact,
-  and `@hatch/space-sdk` provides the action runtime, database (`ctx.db`) and
-  blob storage (`ctx.blobs`) for Admin-uploaded images
-
-## Project structure
+## Architecture
 
 ```
-client/
-  index.html            Entry page
-  build.mjs             Client bundle script (SDK-owned bundling)
-  tsconfig.json
-  src/
-    App.tsx             Storefront (home, catalogue, book, cart, checkout,
-                        account, orders, wishlist)
-    Admin.tsx           Admin Panel / CMS
-    lib.tsx             Shared components and helpers
-    api.ts              Typed RPC client for server actions
-    theme.css           Design tokens (light + dark) and base styles
-    main.tsx            React entry
-    globals.d.ts        Asset module declarations
-    assets/             Hero/section photos and 50 demo book covers
-server/
-  tsconfig.json
-  src/
-    actions.ts          All server actions + demo seed logic
-    schema.ts           Drizzle database schema
-drizzle/                SQL migrations (0001–0004) + journal
-package.json            Dependencies and scripts
-bun.lock                Bun lockfile
-bunfig.toml             Bun install configuration
-tsconfig.base.json      Shared TypeScript configuration
-space.json              Muse web-artifact metadata
+client/    React + Vite (Vercel project root: client/)
+server/    Node.js + Express API (Vercel project root: server/)
+supabase/  schema.sql + seed.sql (run once in the Supabase SQL Editor)
 ```
 
-## Setup and run
+The backend runs in two modes:
 
-This code runs inside the Muse web-artifact runtime, which provides the
-server-action host, the SQLite database and blob storage. Inside that runtime:
+- **Supabase mode** (`SUPABASE_URL` + `SUPABASE_ANON_KEY` set): real database.
+  Requests run as the signed-in user (anon/publishable key + their Supabase
+  Auth JWT), so Row Level Security always applies. The `service_role` key is
+  never used. Stock is enforced by the `place_order` RPC.
+- **Demo mode** (no Supabase env): in-memory catalogue/orders/auth with the
+  same stock rule, for trying the store locally. Data resets on restart.
+  `GET /api/health` reports the mode.
 
-```bash
-bun install
-bun run typecheck   # typecheck client + server
-bun run build       # build server actions + client bundle
+## Setup
+
+### 1. Supabase (separate project for KLR)
+
+1. Create/open the KLR Supabase project.
+2. Dashboard → SQL Editor → run `supabase/schema.sql`, then `supabase/seed.sql`.
+3. Authentication → Providers → Email: for instant sign-up without an email
+   confirmation step, turn **Confirm email** OFF (otherwise customers/Admin
+   must confirm by email before first sign-in).
+4. Settings → API: copy the **Project URL** and the **anon / publishable
+   client key** (`sb_publishable_...` or legacy anon key). Never use or share
+   the `service_role` secret.
+
+### 2. Environment variables
+
+Client (`client/.env`, and the client Vercel project):
+
+```
+VITE_SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-or-publishable-key
+VITE_API_URL=https://klr-server.vercel.app
 ```
 
-Notes for running outside the Muse runtime:
+Server (`server/.env`, and the server Vercel project):
 
-- `package.json` references `@hatch/space-sdk` and `lucide-react` as local
-  `file:` tarballs supplied by the Muse runtime. Outside Muse, replace those
-  two entries with installable equivalents (for example `lucide-react` from
-  npm) and provide your own host for the action runtime, database and blob
-  storage, or port `server/src/actions.ts` to your own backend. The client is
-  a standard React + Vite-style SPA entry (`client/index.html` →
-  `client/src/main.tsx`) and talks to the server only through the typed
-  actions in `client/src/api.ts`.
-- Apply the SQL files in `drizzle/` in order to create the database tables.
-- No environment variables or secrets are required by the source; no database
-  file, session, credential or customer/order record is included in this
-  repository. Admin and customer passwords are created at runtime and stored
-  only as salted hashes in the database.
-- First run: open the store, use the Admin link in the footer, and create the
-  Admin password. Then add contact details, real books and prices from the
-  Admin Panel, and delete or edit the demo catalogue as needed.
+```
+SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
+SUPABASE_ANON_KEY=your-anon-or-publishable-key
+CORS_ORIGIN=https://klr.vercel.app
+PORT=4000
+```
 
-## Data and privacy notes
+Real `.env` files are gitignored; only `.env.example` is committed.
 
-- Only the store name (KLR Law Publishers / KLR Publication) is real. Demo
-  book titles, prices and stock are placeholders for Admin to replace.
-- Contact details are empty until Admin adds them in Settings
-  ("Contact details will be added by Admin").
-- The database (`app.db`), uploaded-image blobs, sessions and build output
-  are intentionally not part of this repository — see `.gitignore`.
+### 3. Run locally
+
+```
+cd server && npm install && npm start     # API on :4000 (demo mode without env)
+cd client && npm install && npm run dev   # store on :5173
+cd server && npm test                     # stock-rule tests (demo mode)
+```
+
+### 4. First Admin account
+
+Open the store → footer **Admin Panel**. While no Admin exists it shows
+"Create Admin Account": enter the Admin email + password. That account becomes
+the store Admin (the `claim_first_admin` RPC refuses once an Admin exists).
+After that, Admin signs in with that email + password; the server verifies the
+admin role on every Admin request. Then add contact details, delivery charge
+and real books from the Admin Panel.
+
+### 5. Deploy on Vercel (two projects from this repo)
+
+1. **Server project** (e.g. `klr-server`): Root Directory `server`, framework
+   preset Other. Env vars: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `CORS_ORIGIN`
+   (the client URL). `server/vercel.json` routes all paths to the Express app.
+2. **Client project** (e.g. `klr`): Root Directory `client`, framework preset
+   Vite. Env vars: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`,
+   `VITE_API_URL` (the server project URL).
+3. After the client URL is known, set the server project's `CORS_ORIGIN` to it
+   and redeploy the server.
+4. Verify: `https://klr-server.vercel.app/api/health` →
+   `{"ok":true,"mode":"supabase"}`, then open the store, create the Admin
+   account, and place a test order.
+
+## API endpoints
+
+Public: `GET /api/health`, `GET /api/store`, `GET /api/categories`,
+`GET /api/books?search=&categoryId=&sort=`, `GET /api/books/:id`
+Customer (Bearer JWT): `GET /api/me`, `GET /api/my-orders`, `POST /api/orders`,
+`POST /api/orders/:id/cancel`, `POST /api/orders/:id/return`
+Admin (Bearer JWT, admin role): `GET /api/admin/data`, `POST /api/admin/books`,
+`DELETE /api/admin/books/:id`, `POST /api/admin/categories`,
+`DELETE /api/admin/categories/:id`, `POST /api/admin/orders/:id`,
+`POST /api/admin/returns/:id`, `POST /api/admin/content`,
+`POST /api/admin/settings`, `POST /api/admin/upload-image` (demo mode;
+Supabase mode uploads go to the `book-images` Storage bucket from the client)
+Demo-mode auth only: `POST /api/auth/register|login|logout`,
+`POST /api/admin/setup|login|logout|change-password`
+(Supabase mode uses Supabase Auth directly from the client.)

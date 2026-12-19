@@ -130,17 +130,9 @@ export function AccentHeading({ text, accent }: { text: string; accent: string }
     </>
   );
 }
-import type { ApiResponse } from "./api";
-import { api } from "./api";
-
-export type StoreData = ApiResponse<typeof api, "getStore">;
-export type Book = StoreData["books"][number];
-export type Category = StoreData["categories"][number];
-export type Settings = StoreData["settings"];
-export type Customer = ApiResponse<typeof api, "me">["customer"];
-export type Order = ApiResponse<typeof api, "myOrders">["orders"][number];
-export type ReturnReq = ApiResponse<typeof api, "myOrders">["returns"][number];
-export type AdminData = ApiResponse<typeof api, "adminData">;
+import type { AdminData, Book, Category, Customer as CustomerProfile, Order, ReturnReq, Settings, StoreData } from "./api";
+export type { AdminData, Book, Category, Order, ReturnReq, Settings, StoreData };
+export type Customer = CustomerProfile | null;
 
 export type CartItem = { bookId: number; qty: number };
 

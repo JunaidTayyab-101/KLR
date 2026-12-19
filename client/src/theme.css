@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
-@import "tailwindcss-safe-area";
 
 @theme {
   --text-xs: 12px; --text-xs--line-height: 16px;
@@ -120,3 +119,5 @@ input, select, textarea { font-size: 16px; }
 :root[data-theme="dark"] .plate-frame { background: var(--paper3); }
 :root[data-theme="dark"] img { filter: brightness(.96); }
 :root[data-theme="dark"] .klr-seal { background: #f6f0e4; border-radius: 9999px; }
+
+.pb-safe{padding-bottom:env(safe-area-inset-bottom)}.pt-safe{padding-top:env(safe-area-inset-top)}

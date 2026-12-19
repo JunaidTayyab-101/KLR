@@ -4,8 +4,6 @@ import {
 ArrowLeft, ArrowRight, ChevronDown, Heart, Mail, MapPin, Menu, Package, Phone, Search,
 ShoppingBag, SlidersHorizontal, Trash2, User, X
 } from "lucide-react";
-import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
-import type { Actions } from "../../server/src/actions";
 import { api } from "./api";
 import {
 AccentHeading, BookCard, BookCover, demoCoverUrl, EmptyCatalogue, QtySelector, Seal, SectionHead, StatusPill, TrackTimeline,
@@ -19,7 +17,6 @@ import volumesImg from "./assets/volumes.jpg";
 import pressImg from "./assets/press.jpg";
 import lawReportsImg from "./assets/law-reports.jpg";
 
-const FIELDS = actionFields<typeof Actions>();
 
 type View = "home" | "catalogue" | "book" | "cart" | "wishlist" | "checkout" | "auth" | "account" | "confirmation" | "admin";
 type AccountTab = "account" | "orders" | "history" | "returns" | "wishlist" | "cart";
@@ -1464,18 +1461,18 @@ function AuthPage() {
         {mode === "create" && (
           <>
             <label className="field-label" htmlFor="auth-name">Full Name *</label>
-            <input {...FIELDS.register.name} id="auth-name" className="field" autoComplete="name" value={name}
+            <input name="name" id="auth-name" className="field" autoComplete="name" value={name}
               onChange={(e) => setName(e.target.value)} placeholder="Your full name" />
             <label className="field-label" htmlFor="auth-phone">Phone</label>
-            <input {...FIELDS.register.phone} id="auth-phone" className="field" type="tel" autoComplete="tel" value={phone}
+            <input name="phone" id="auth-phone" className="field" type="tel" autoComplete="tel" value={phone}
               onChange={(e) => setPhone(e.target.value)} placeholder="Your phone number" />
           </>
         )}
         <label className="field-label" htmlFor="auth-email">Email *</label>
-        <input {...FIELDS.register.email} id="auth-email" className="field" type="email" autoComplete="email" value={email}
+        <input name="email" id="auth-email" className="field" type="email" autoComplete="email" value={email}
           onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
         <label className="field-label" htmlFor="auth-password">Password *</label>
-        <input {...FIELDS.register.password} id="auth-password" className="field" type="password"
+        <input name="password" id="auth-password" className="field" type="password"
           autoComplete={mode === "create" ? "new-password" : "current-password"} value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder={mode === "create" ? "At least 6 characters" : "Your password"} />
@@ -1568,16 +1565,16 @@ function CheckoutPage() {
             <h3 className="font-display text-[25px] font-semibold">Delivery Details</h3>
             <p className="mt-1 break-words text-sm text-[var(--ink2)]">Ordering as {shop.customer.name} ({shop.customer.email})</p>
             <label className="field-label" htmlFor="co-name">Full Name *</label>
-            <input {...FIELDS.placeOrder.name} id="co-name" className="field" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+            <input name="name" id="co-name" className="field" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
             <label className="field-label" htmlFor="co-phone">Phone Number *</label>
-            <input {...FIELDS.placeOrder.phone} id="co-phone" className="field" type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Mobile number for delivery" />
+            <input name="phone" id="co-phone" className="field" type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Mobile number for delivery" />
             <label className="field-label" htmlFor="co-address">Delivery Address *</label>
-            <textarea {...FIELDS.placeOrder.address} id="co-address" className="field" autoComplete="street-address" value={address}
+            <textarea name="address" id="co-address" className="field" autoComplete="street-address" value={address}
               onChange={(e) => setAddress(e.target.value)} placeholder="House / street / block, city" />
             <label className="field-label" htmlFor="co-area">Area</label>
-            <input {...FIELDS.placeOrder.area} id="co-area" className="field" value={area} onChange={(e) => setArea(e.target.value)} placeholder="Your area / locality" />
+            <input name="area" id="co-area" className="field" value={area} onChange={(e) => setArea(e.target.value)} placeholder="Your area / locality" />
             <label className="field-label" htmlFor="co-location">Delivery Location (optional)</label>
-            <input {...FIELDS.placeOrder.deliveryLocation} id="co-location" className="field" value={deliveryLocation} onChange={(e) => setDeliveryLocation(e.target.value)}
+            <input name="deliveryLocation" id="co-location" className="field" value={deliveryLocation} onChange={(e) => setDeliveryLocation(e.target.value)}
               placeholder="Landmark or location note to help delivery" />
             <h3 className="font-display mt-7 text-[25px] font-semibold">Payment Method</h3>
             <div className="mt-4 space-y-3">
@@ -1769,7 +1766,7 @@ function OrderCard({ order, showReturn = true }: { order: Order; showReturn?: bo
             <form className="mt-4 border border-[var(--rule2)] bg-[var(--field-bg)] p-4"
               onSubmit={(e) => { e.preventDefault(); cancel.mutate(); }}>
               <label className="field-label" htmlFor={`cancel-reason-${order.id}`}>Reason for Cancellation *</label>
-              <input {...FIELDS.cancelOrder.reason} id={`cancel-reason-${order.id}`} className="field" value={cancelReason}
+              <input name="reason" id={`cancel-reason-${order.id}`} className="field" value={cancelReason}
                 onChange={(e) => setCancelReason(e.target.value)} placeholder="Why do you want to cancel this order?" />
               <div className="mt-4 flex flex-wrap gap-3">
                 <button type="submit" className="btn small solid" disabled={cancel.isPending}>
@@ -1783,7 +1780,7 @@ function OrderCard({ order, showReturn = true }: { order: Order; showReturn?: bo
             <form className="mt-4 border border-[var(--rule2)] bg-[var(--field-bg)] p-4"
               onSubmit={(e) => { e.preventDefault(); requestReturn.mutate(); }}>
               <label className="field-label" htmlFor={`return-reason-${order.id}`}>Reason for Return / Refund *</label>
-              <textarea {...FIELDS.requestReturn.reason} id={`return-reason-${order.id}`} className="field" value={returnReason}
+              <textarea name="reason" id={`return-reason-${order.id}`} className="field" value={returnReason}
                 onChange={(e) => setReturnReason(e.target.value)} placeholder="Please describe the problem with this order…" />
               <div className="mt-4 flex flex-wrap gap-3">
                 <button type="submit" className="btn small solid" disabled={requestReturn.isPending}>

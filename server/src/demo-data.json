@@ -1,0 +1,619 @@
+{
+ "settings": {
+  "storeName": "KLR Law Publishers",
+  "announcement": "Established in 1982 · Civil & Criminal Law Publications",
+  "heroHeading": "Civil & Criminal Law, published with authority.",
+  "heroText": "KLR Law Publishers has served the legal profession since 1982 — an extensive collection of law books, the latest legal publications, law reports and journals, and preparation material for judicial examinations, printed and manufactured in-house.",
+  "heroImageRef": "",
+  "heritageHeading": "A publishing house built on the written law.",
+  "heritageText": "Established in 1982, KLR Law Publishers — KLR Publication — has grown into a comprehensive legal resource: civil and criminal law publications, law reports and journals, and material prepared for judicial examinations. Behind every volume stands a professional team and a professional legal environment, with printing and manufacturing carried out in-house.",
+  "environmentHeading": "A professional legal environment",
+  "environmentText": "Professional Team & Operations, a Professional Legal Environment, and Supporting Legal Professionals — work conducted to the standards of the courts and chambers these books serve.",
+  "printingHeading": "In-house printing & manufacturing",
+  "printingText": "KLR prints and manufactures its own publications in-house. Keeping production within the house means every volume is made under the publisher's own eye — Quality, Precision, Production.",
+  "printingImageRef": "",
+  "footerText": "KLR Publication · Established 1982 · Civil & Criminal Law Publications",
+  "logoRef": "",
+  "contactPhone": "",
+  "contactEmail": "",
+  "contactAddress": "",
+  "deliveryCharge": 0,
+  "freeDeliveryThreshold": 0,
+  "codEnabled": true,
+  "onlinePaymentEnabled": false
+ },
+ "categories": [
+  {
+   "name": "Civil & Criminal Law Publications",
+   "description": "Civil and criminal law publications from an extensive collection of law books, supporting legal professionals since 1982."
+  },
+  {
+   "name": "Latest Legal Publications",
+   "description": "The newest titles from KLR Law Publishers — current civil and criminal law publications."
+  },
+  {
+   "name": "Law Reports & Journals",
+   "description": "Law reports and journals published by KLR Publication for chambers, courts and libraries."
+  },
+  {
+   "name": "Judicial Examination Preparation",
+   "description": "Preparation material for judicial examinations, drawn from the house's civil and criminal law publications."
+  },
+  {
+   "name": "Extensive Collection of Law Books",
+   "description": "An extensive collection of law books gathered under one publishing house since 1982."
+  },
+  {
+   "name": "Comprehensive Legal Resources",
+   "description": "Comprehensive legal resources: publications, reports, journals and examination preparation."
+  },
+  {
+   "name": "Textbooks",
+   "description": "Textbooks for students of the law — civil, criminal and constitutional law, jurisprudence and legal studies."
+  },
+  {
+   "name": "eBooks",
+   "description": "Digital eBook editions of KLR publications for reading and study anywhere."
+  },
+  {
+   "name": "Bare Acts",
+   "description": "Bare act editions of statutes, printed for chambers, courts and study."
+  },
+  {
+   "name": "Reference Books",
+   "description": "Reference books for the law library — dictionaries, encyclopedias, maxims and citation guides."
+  }
+ ],
+ "books": [
+  {
+   "title": "Civil Procedure — Principles & Practice",
+   "category": "Civil & Criminal Law Publications",
+   "price": 4850,
+   "compareAtPrice": 5600,
+   "stock": 14,
+   "cover": "demo:civil-procedure",
+   "featured": 1,
+   "latest": 0,
+   "description": "Principles and practice of civil procedure, prepared for legal professionals and students of the law. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Criminal Law — Commentary & Case Notes",
+   "category": "Civil & Criminal Law Publications",
+   "price": 5250,
+   "compareAtPrice": null,
+   "stock": 9,
+   "cover": "demo:criminal-law",
+   "featured": 0,
+   "latest": 0,
+   "description": "Commentary and case notes on criminal law from the KLR collection. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Latest Legal Publications — Annual Digest 2026",
+   "category": "Latest Legal Publications",
+   "price": 3950,
+   "compareAtPrice": 4500,
+   "stock": 20,
+   "cover": "demo:annual-digest",
+   "featured": 1,
+   "latest": 1,
+   "description": "The newest titles from KLR Law Publishers gathered in one annual digest. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "New Amendments & Legal Updates",
+   "category": "Latest Legal Publications",
+   "price": 2750,
+   "compareAtPrice": null,
+   "stock": 16,
+   "cover": "demo:legal-updates",
+   "featured": 0,
+   "latest": 1,
+   "description": "Current amendments and legal updates for practice and study. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Law Reports & Journals — Bound Volume I",
+   "category": "Law Reports & Journals",
+   "price": 6800,
+   "compareAtPrice": null,
+   "stock": 6,
+   "cover": "demo:reports-volume-1",
+   "featured": 1,
+   "latest": 0,
+   "description": "Law reports and journals published by KLR Publication for chambers, courts and libraries. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Law Reports & Journals — Bound Volume II",
+   "category": "Law Reports & Journals",
+   "price": 6800,
+   "compareAtPrice": null,
+   "stock": 0,
+   "cover": "demo:reports-volume-2",
+   "featured": 0,
+   "latest": 0,
+   "description": "The second bound volume of law reports and journals. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Judicial Examination Preparation — Complete Guide",
+   "category": "Judicial Examination Preparation",
+   "price": 3450,
+   "compareAtPrice": 3950,
+   "stock": 25,
+   "cover": "demo:judicial-guide",
+   "featured": 0,
+   "latest": 1,
+   "description": "Preparation material for judicial examinations, drawn from the house's civil and criminal law publications. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Judicial Examination — Solved Papers & Notes",
+   "category": "Judicial Examination Preparation",
+   "price": 2950,
+   "compareAtPrice": null,
+   "stock": 3,
+   "cover": "demo:judicial-papers",
+   "featured": 0,
+   "latest": 0,
+   "description": "Solved papers and notes for judicial examination candidates. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "The Extensive Collection of Law Books — Catalogue Edition",
+   "category": "Extensive Collection of Law Books",
+   "price": 4250,
+   "compareAtPrice": null,
+   "stock": 11,
+   "cover": "demo:extensive-collection",
+   "featured": 0,
+   "latest": 0,
+   "description": "An extensive collection of law books gathered under one publishing house since 1982. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Classics of Civil & Criminal Law",
+   "category": "Extensive Collection of Law Books",
+   "price": 5950,
+   "compareAtPrice": null,
+   "stock": 7,
+   "cover": "demo:classics",
+   "featured": 1,
+   "latest": 0,
+   "description": "Classic civil and criminal law titles from the KLR collection. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Comprehensive Legal Resources — Reference Manual",
+   "category": "Comprehensive Legal Resources",
+   "price": 4650,
+   "compareAtPrice": null,
+   "stock": 12,
+   "cover": "demo:legal-resources",
+   "featured": 0,
+   "latest": 0,
+   "description": "Comprehensive legal resources: publications, reports, journals and examination preparation in one reference. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Legal Research & Drafting Handbook",
+   "category": "Comprehensive Legal Resources",
+   "price": 3150,
+   "compareAtPrice": 3600,
+   "stock": 18,
+   "cover": "demo:research-drafting",
+   "featured": 0,
+   "latest": 1,
+   "description": "A practical handbook of legal research and drafting. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Evidence Law — Principles & Commentary",
+   "category": "Civil & Criminal Law Publications",
+   "price": 4950,
+   "compareAtPrice": null,
+   "stock": 10,
+   "cover": "demo:evidence-law",
+   "featured": 0,
+   "latest": 0,
+   "description": "Principles of evidence law with commentary for practice and study. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Contract Law — Practice & Precedents",
+   "category": "Civil & Criminal Law Publications",
+   "price": 4450,
+   "compareAtPrice": 5100,
+   "stock": 13,
+   "cover": "demo:contract-law",
+   "featured": 1,
+   "latest": 0,
+   "description": "Contract law practice and precedents from the KLR collection. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Penal Code — Annotated Commentary",
+   "category": "Civil & Criminal Law Publications",
+   "price": 5650,
+   "compareAtPrice": null,
+   "stock": 8,
+   "cover": "demo:penal-code",
+   "featured": 0,
+   "latest": 0,
+   "description": "Annotated commentary on the penal code for legal professionals. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Latest Judgments & Legal Commentary",
+   "category": "Latest Legal Publications",
+   "price": 3850,
+   "compareAtPrice": null,
+   "stock": 15,
+   "cover": "demo:latest-judgments",
+   "featured": 0,
+   "latest": 1,
+   "description": "The latest judgments with legal commentary from KLR Law Publishers. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Recent Amendments — Practice Update",
+   "category": "Latest Legal Publications",
+   "price": 2950,
+   "compareAtPrice": 3400,
+   "stock": 17,
+   "cover": "demo:recent-amendments",
+   "featured": 0,
+   "latest": 1,
+   "description": "A practice update on recent amendments to civil and criminal law. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "New Legal Publications — Monthly Review",
+   "category": "Latest Legal Publications",
+   "price": 3250,
+   "compareAtPrice": null,
+   "stock": 12,
+   "cover": "demo:monthly-review",
+   "featured": 0,
+   "latest": 0,
+   "description": "A monthly review of new legal publications from the house. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Law Reports & Journals — Bound Volume III",
+   "category": "Law Reports & Journals",
+   "price": 6800,
+   "compareAtPrice": null,
+   "stock": 5,
+   "cover": "demo:reports-volume-3",
+   "featured": 1,
+   "latest": 0,
+   "description": "The third bound volume of law reports and journals. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Journals of Law — Annual Compilation",
+   "category": "Law Reports & Journals",
+   "price": 5450,
+   "compareAtPrice": null,
+   "stock": 9,
+   "cover": "demo:journals-compilation",
+   "featured": 0,
+   "latest": 0,
+   "description": "An annual compilation of law journals for chambers and libraries. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Court Reports — Selected Judgments",
+   "category": "Law Reports & Journals",
+   "price": 6250,
+   "compareAtPrice": 6950,
+   "stock": 4,
+   "cover": "demo:court-reports",
+   "featured": 0,
+   "latest": 0,
+   "description": "Selected judgments gathered in court reports by KLR Publication. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Judicial Examination — English & Essay Guide",
+   "category": "Judicial Examination Preparation",
+   "price": 2850,
+   "compareAtPrice": null,
+   "stock": 22,
+   "cover": "demo:judicial-english",
+   "featured": 0,
+   "latest": 0,
+   "description": "English and essay preparation for judicial examination candidates. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Judicial Examination — Law Subjects Handbook",
+   "category": "Judicial Examination Preparation",
+   "price": 3650,
+   "compareAtPrice": 4200,
+   "stock": 19,
+   "cover": "demo:judicial-subjects",
+   "featured": 1,
+   "latest": 0,
+   "description": "A handbook of law subjects for judicial examination preparation. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Judicial Examination — Interview & Viva Preparation",
+   "category": "Judicial Examination Preparation",
+   "price": 2650,
+   "compareAtPrice": null,
+   "stock": 14,
+   "cover": "demo:judicial-interview",
+   "featured": 0,
+   "latest": 1,
+   "description": "Interview and viva preparation for judicial examination candidates. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Foundations of Civil Law",
+   "category": "Extensive Collection of Law Books",
+   "price": 4750,
+   "compareAtPrice": null,
+   "stock": 10,
+   "cover": "demo:foundations-civil",
+   "featured": 0,
+   "latest": 0,
+   "description": "Foundations of civil law from the extensive KLR collection. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Principles of Criminal Justice",
+   "category": "Extensive Collection of Law Books",
+   "price": 5150,
+   "compareAtPrice": 5850,
+   "stock": 6,
+   "cover": "demo:criminal-justice",
+   "featured": 1,
+   "latest": 0,
+   "description": "Principles of criminal justice, published for legal professionals. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "The Law Library — Reference Collection",
+   "category": "Extensive Collection of Law Books",
+   "price": 6450,
+   "compareAtPrice": null,
+   "stock": 5,
+   "cover": "demo:law-library",
+   "featured": 0,
+   "latest": 0,
+   "description": "A reference collection for the law library, gathered since 1982. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Legal Drafting — Forms & Precedents",
+   "category": "Comprehensive Legal Resources",
+   "price": 4250,
+   "compareAtPrice": null,
+   "stock": 11,
+   "cover": "demo:legal-drafting-forms",
+   "featured": 0,
+   "latest": 0,
+   "description": "Legal drafting forms and precedents for everyday practice. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Advocacy & Court Practice Handbook",
+   "category": "Comprehensive Legal Resources",
+   "price": 4550,
+   "compareAtPrice": 5200,
+   "stock": 2,
+   "cover": "demo:advocacy-handbook",
+   "featured": 0,
+   "latest": 0,
+   "description": "A handbook of advocacy and court practice. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Legal Dictionary & Reference Guide",
+   "category": "Comprehensive Legal Resources",
+   "price": 3550,
+   "compareAtPrice": null,
+   "stock": 16,
+   "cover": "demo:legal-dictionary",
+   "featured": 0,
+   "latest": 1,
+   "description": "A legal dictionary and reference guide for chambers and study. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Civil Law Textbook — Student Edition",
+   "category": "Textbooks",
+   "price": 2450,
+   "compareAtPrice": 2950,
+   "stock": 30,
+   "cover": "demo:textbook-civil-law",
+   "featured": 1,
+   "latest": 0,
+   "description": "A student textbook of civil law covering principles, procedure and practice. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Criminal Law Textbook — Student Edition",
+   "category": "Textbooks",
+   "price": 2650,
+   "compareAtPrice": null,
+   "stock": 26,
+   "cover": "demo:textbook-criminal-law",
+   "featured": 0,
+   "latest": 0,
+   "description": "A student textbook of criminal law with commentary and case notes. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Constitutional Law Textbook",
+   "category": "Textbooks",
+   "price": 2850,
+   "compareAtPrice": null,
+   "stock": 18,
+   "cover": "demo:textbook-constitutional-law",
+   "featured": 0,
+   "latest": 1,
+   "description": "Constitutional law explained for students, with principles and leading concepts. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Jurisprudence Textbook — Concepts & Theory",
+   "category": "Textbooks",
+   "price": 2250,
+   "compareAtPrice": 2600,
+   "stock": 15,
+   "cover": "demo:textbook-jurisprudence",
+   "featured": 0,
+   "latest": 0,
+   "description": "Concepts and theory of jurisprudence for law students. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Legal Studies Textbook — Foundations",
+   "category": "Textbooks",
+   "price": 1950,
+   "compareAtPrice": null,
+   "stock": 3,
+   "cover": "demo:textbook-legal-studies",
+   "featured": 0,
+   "latest": 0,
+   "description": "Foundations of legal studies for beginning students of the law. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Civil Procedure — Digital eBook Edition",
+   "category": "eBooks",
+   "price": 1450,
+   "compareAtPrice": 1800,
+   "stock": 40,
+   "cover": "demo:ebook-civil-procedure",
+   "featured": 0,
+   "latest": 1,
+   "description": "The digital eBook edition of civil procedure principles and practice. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Criminal Law — Digital eBook Edition",
+   "category": "eBooks",
+   "price": 1550,
+   "compareAtPrice": null,
+   "stock": 35,
+   "cover": "demo:ebook-criminal-law",
+   "featured": 1,
+   "latest": 0,
+   "description": "The digital eBook edition of criminal law commentary and case notes. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Legal Updates — Digital eBook Edition",
+   "category": "eBooks",
+   "price": 1250,
+   "compareAtPrice": null,
+   "stock": 28,
+   "cover": "demo:ebook-legal-updates",
+   "featured": 0,
+   "latest": 1,
+   "description": "Current amendments and legal updates in a digital eBook edition. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Judicial Examination Preparation — eBook Edition",
+   "category": "eBooks",
+   "price": 1650,
+   "compareAtPrice": 1950,
+   "stock": 32,
+   "cover": "demo:ebook-judicial-preparation",
+   "featured": 0,
+   "latest": 0,
+   "description": "Judicial examination preparation material in a digital eBook edition. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Law Reports Collection — eBook Edition",
+   "category": "eBooks",
+   "price": 2150,
+   "compareAtPrice": null,
+   "stock": 20,
+   "cover": "demo:ebook-law-reports",
+   "featured": 0,
+   "latest": 0,
+   "description": "A collection of law reports in a digital eBook edition. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Penal Code — Bare Act",
+   "category": "Bare Acts",
+   "price": 1850,
+   "compareAtPrice": null,
+   "stock": 24,
+   "cover": "demo:bare-act-penal-code",
+   "featured": 1,
+   "latest": 0,
+   "description": "The bare act edition of the penal code, printed for chambers and study. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Code of Civil Procedure — Bare Act",
+   "category": "Bare Acts",
+   "price": 1750,
+   "compareAtPrice": 2100,
+   "stock": 21,
+   "cover": "demo:bare-act-civil-procedure-code",
+   "featured": 0,
+   "latest": 0,
+   "description": "The bare act edition of the code of civil procedure. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Evidence Act — Bare Act",
+   "category": "Bare Acts",
+   "price": 1450,
+   "compareAtPrice": null,
+   "stock": 19,
+   "cover": "demo:bare-act-evidence",
+   "featured": 0,
+   "latest": 1,
+   "description": "The bare act edition of the evidence act for practice and study. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Constitution — Bare Act Edition",
+   "category": "Bare Acts",
+   "price": 1650,
+   "compareAtPrice": null,
+   "stock": 27,
+   "cover": "demo:bare-act-constitution",
+   "featured": 0,
+   "latest": 0,
+   "description": "The bare act edition of the constitution. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Contract Act — Bare Act",
+   "category": "Bare Acts",
+   "price": 1350,
+   "compareAtPrice": null,
+   "stock": 2,
+   "cover": "demo:bare-act-contract",
+   "featured": 0,
+   "latest": 0,
+   "description": "The bare act edition of the contract act. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Legal Dictionary — Reference Edition",
+   "category": "Reference Books",
+   "price": 3950,
+   "compareAtPrice": 4500,
+   "stock": 12,
+   "cover": "demo:reference-legal-dictionary",
+   "featured": 1,
+   "latest": 0,
+   "description": "A legal dictionary reference edition for chambers, courts and libraries. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Encyclopedia of Law — Reference Volume",
+   "category": "Reference Books",
+   "price": 6950,
+   "compareAtPrice": null,
+   "stock": 5,
+   "cover": "demo:reference-encyclopedia-of-law",
+   "featured": 0,
+   "latest": 0,
+   "description": "An encyclopedia of law reference volume for the law library. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Legal Maxims & Phrases — Reference Book",
+   "category": "Reference Books",
+   "price": 2450,
+   "compareAtPrice": null,
+   "stock": 14,
+   "cover": "demo:reference-legal-maxims",
+   "featured": 0,
+   "latest": 1,
+   "description": "Legal maxims and phrases gathered as a reference book. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Citation & Legal Writing Reference",
+   "category": "Reference Books",
+   "price": 2150,
+   "compareAtPrice": 2500,
+   "stock": 16,
+   "cover": "demo:reference-citation-writing",
+   "featured": 0,
+   "latest": 0,
+   "description": "A citation and legal writing reference for students and practitioners. Demo book — Admin can edit or replace it with a real title."
+  },
+  {
+   "title": "Law Library Reference — Index & Guide",
+   "category": "Reference Books",
+   "price": 3350,
+   "compareAtPrice": null,
+   "stock": 0,
+   "cover": "demo:reference-law-library-index",
+   "featured": 0,
+   "latest": 0,
+   "description": "An index and guide reference for the law library. Demo book — Admin can edit or replace it with a real title."
+  }
+ ]
+}

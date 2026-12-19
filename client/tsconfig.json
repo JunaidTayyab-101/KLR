@@ -1,15 +1,9 @@
 {
-  "extends": "../tsconfig.base.json",
   "compilerOptions": {
-    "lib": ["ES2022", "DOM"],
-    "jsx": "react-jsx",
-    "types": ["bun-types", "react", "react-dom"],
-    "rootDir": "..",
-    "tsBuildInfoFile": "./.tsbuildinfo.client",
-    "paths": {
-      "@space/server/*": ["../server/src/*"],
-      "@space/privileged": ["../server/.generated/privileged.contract"]
-    }
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler",
+    "jsx": "react-jsx", "strict": true, "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true, "isolatedModules": true,
+    "noEmit": true, "types": ["vite/client"]
   },
-  "include": ["src/**/*", "../server/src/**/*"]
+  "include": ["src", "vite.config.ts"]
 }

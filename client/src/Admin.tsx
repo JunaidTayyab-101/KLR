@@ -4,15 +4,12 @@ import {
 BookOpen, FolderOpen, LayoutDashboard, LogOut, Moon, Package, RotateCcw, Settings as SettingsIcon,
 FileText, Store, Sun, Trash2, Users, X,
 } from "lucide-react";
-import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
-import type { Actions } from "../../server/src/actions";
 import { api } from "./api";
 import {
 demoCoverUrl, errMsg, fmtDate, rs, STATUS_LABEL, RETURN_LABEL, StatusPill, TrackTimeline,
 type AdminData, type Book, type Category, type Order,
 } from "./lib";
 
-const FIELDS = actionFields<typeof Actions>();
 
 type AdminTab = "dashboard" | "books" | "categories" | "orders" | "returns" | "customers" | "content" | "settings";
 const TABS: { key: AdminTab; label: string; icon: typeof LayoutDashboard }[] = [
@@ -121,6 +118,7 @@ export function AdminPanel({ setupNeeded, notify, onExit, refreshStore, theme, t
   const queryClient = useQueryClient();
   const [token, setToken] = useState(() => localStorage.getItem("klr-admin-token") ?? "");
   const [tab, setTab] = useState<AdminTab>("dashboard");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [authError, setAuthError] = useState("");
@@ -148,15 +146,15 @@ export function AdminPanel({ setupNeeded, notify, onExit, refreshStore, theme, t
     mutationFn: async () => {
       if (setupNeeded) {
         if (password !== confirmPassword) throw new Error("Passwords do not match. Please type the same password twice.");
-        return api.adminSetup({ password });
+        return api.adminSetup({ email, password });
       }
-      return api.adminLogin({ password });
+      return api.adminLogin({ email, password });
     },
     onSuccess: (res) => {
       localStorage.setItem("klr-admin-token", res.token);
       setToken(res.token);
       setPassword(""); setConfirmPassword(""); setAuthError("");
-      notify(setupNeeded ? "Admin password created. Welcome to the Admin Panel." : "Signed in to the Admin Panel.");
+      notify(setupNeeded ? "Admin account created. Welcome to the Admin Panel." : "Signed in to the Admin Panel.");
       refreshStore();
     },
     onError: (e) => setAuthError(errMsg(e)),
@@ -171,25 +169,28 @@ export function AdminPanel({ setupNeeded, notify, onExit, refreshStore, theme, t
         <div className="sec-rule mx-auto mt-6 max-w-[220px]" />
         <form className="mt-8 border border-[var(--rule2)] bg-[var(--paper3)] p-6 md:p-8"
           onSubmit={(e) => { e.preventDefault(); authMutation.mutate(); }}>
-          <h3 className="font-display text-[28px] font-semibold">{setupNeeded ? "Create Admin Password" : "Admin Sign In"}</h3>
+          <h3 className="font-display text-[28px] font-semibold">{setupNeeded ? "Create Admin Account" : "Admin Sign In"}</h3>
           <p className="mt-2 text-sm leading-relaxed text-[var(--ink2)]">
             {setupNeeded
-              ? "This is the first opening of the Admin Panel. Create the Admin password now — it will be asked every time Admin signs in, and it can be changed later in Settings."
-              : "Enter the Admin password to manage books, categories, orders, customers and website content."}
+              ? "This is the first opening of the Admin Panel. Create the Admin account with your email and password now — this email becomes the store Admin and can be changed later in Settings."
+              : "Sign in with the Admin email and password to manage books, categories, orders, customers and website content."}
           </p>
+          <label className="field-label" htmlFor="admin-email">Admin Email</label>
+          <input name="email" id="admin-email" className="field" type="email" autoComplete="email"
+            value={email} onChange={(e) => setEmail(e.target.value)} />
           <label className="field-label" htmlFor="admin-password">Admin Password</label>
-          <input {...FIELDS.adminSetup.password} id="admin-password" className="field" type="password" autoComplete={setupNeeded ? "new-password" : "current-password"}
+          <input name="password" id="admin-password" className="field" type="password" autoComplete={setupNeeded ? "new-password" : "current-password"}
             value={password} onChange={(e) => setPassword(e.target.value)} />
           {setupNeeded && (
             <>
               <label className="field-label" htmlFor="admin-password-confirm">Confirm Admin Password</label>
-              <input {...FIELDS.adminSetup.password} id="admin-password-confirm" className="field" type="password" autoComplete="new-password"
+              <input name="password" id="admin-password-confirm" className="field" type="password" autoComplete="new-password"
                 value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
             </>
           )}
           {authError && <p role="alert" className="mt-4 border border-[var(--burg)] bg-[var(--error-bg)] px-4 py-3 text-sm text-[var(--burg)]">{authError}</p>}
           <button type="submit" className="btn solid mt-6 w-full" disabled={authMutation.isPending}>
-            {authMutation.isPending ? "Please wait…" : setupNeeded ? "Create Password & Open Admin Panel" : "Sign In to Admin Panel"}
+            {authMutation.isPending ? "Please wait…" : setupNeeded ? "Create Admin Account & Open Panel" : "Sign In to Admin Panel"}
           </button>
           <button type="button" className="btn mt-3 w-full" onClick={onExit}><Store size={15} /> Back to Store</button>
         </form>
@@ -441,10 +442,10 @@ function BooksAdmin({ data, token, notify, refreshAll }: { data: AdminData; toke
           <div className="grid gap-x-6 md:grid-cols-2">
             <div>
               <label className="field-label" htmlFor="book-title">Book Title *</label>
-              <input {...FIELDS.adminSaveBook.title} id="book-title" className="field" value={form.title}
+              <input name="title" id="book-title" className="field" value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Title of the book" />
               <label className="field-label" htmlFor="book-author">Author</label>
-              <input {...FIELDS.adminSaveBook.author} id="book-author" className="field" value={form.author}
+              <input name="author" id="book-author" className="field" value={form.author}
                 onChange={(e) => setForm({ ...form, author: e.target.value })} placeholder="Author name" />
               <label className="field-label" htmlFor="book-category">Category *</label>
               <select id="book-category" className="field" value={form.categoryId}
@@ -454,17 +455,17 @@ function BooksAdmin({ data, token, notify, refreshAll }: { data: AdminData; toke
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="field-label" htmlFor="book-price">Price (Rs.) *</label>
-                  <input {...FIELDS.adminSaveBook.price} id="book-price" className="field" inputMode="numeric"
+                  <input name="price" id="book-price" className="field" inputMode="numeric"
                     value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} placeholder="e.g. 2500" />
                 </div>
                 <div>
                   <label className="field-label" htmlFor="book-compare">Compare-at Price (Rs., optional)</label>
-                  <input {...FIELDS.adminSaveBook.compareAtPrice} id="book-compare" className="field" inputMode="numeric"
+                  <input name="compareAtPrice" id="book-compare" className="field" inputMode="numeric"
                     value={form.compareAtPrice} onChange={(e) => setForm({ ...form, compareAtPrice: e.target.value })} placeholder="Optional" />
                 </div>
                 <div>
                   <label className="field-label" htmlFor="book-stock">Stock</label>
-                  <input {...FIELDS.adminSaveBook.stock} id="book-stock" className="field" inputMode="numeric"
+                  <input name="stock" id="book-stock" className="field" inputMode="numeric"
                     value={form.stock} disabled={form.unlimited}
                     onChange={(e) => setForm({ ...form, stock: e.target.value })} />
                 </div>
@@ -480,7 +481,7 @@ function BooksAdmin({ data, token, notify, refreshAll }: { data: AdminData; toke
               <ImageField label="Book Cover Image" valueRef={form.imageRef} previewUrl={form.imageUrl} token={token} notify={notify}
                 onChange={(ref, url) => setForm({ ...form, imageRef: ref, imageUrl: url })} />
               <label className="field-label" htmlFor="book-desc">Description</label>
-              <textarea {...FIELDS.adminSaveBook.description} id="book-desc" className="field" value={form.description}
+              <textarea name="description" id="book-desc" className="field" value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
                 placeholder="About this book…" style={{ minHeight: 140 }} />
             </div>
@@ -557,11 +558,11 @@ function CategoriesAdmin({ data, token, notify, refreshAll }: { data: AdminData;
           onSubmit={(e) => { e.preventDefault(); if (!form.name.trim()) { setError("Category name is required."); return; } save.mutate(form); }}>
           <h4 className="font-display text-[30px] font-semibold">{form.id ? "Edit Category" : "Add New Category"}</h4>
           <label className="field-label" htmlFor="cat-name">Category Name *</label>
-          <input {...FIELDS.adminSaveCategory.name} id="cat-name" className="field" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          <input name="name" id="cat-name" className="field" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           <label className="field-label" htmlFor="cat-desc">Description</label>
-          <textarea {...FIELDS.adminSaveCategory.description} id="cat-desc" className="field" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+          <textarea name="description" id="cat-desc" className="field" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
           <label className="field-label" htmlFor="cat-sort">Sort Order (smaller shows first)</label>
-          <input {...FIELDS.adminSaveCategory.sortOrder} id="cat-sort" className="field max-w-[180px]" value={form.sortOrder}
+          <input name="sortOrder" id="cat-sort" className="field max-w-[180px]" value={form.sortOrder}
             onChange={(e) => setForm({ ...form, sortOrder: e.target.value })} />
           <div className="mt-2"><Toggle label="Active (visible in store)" checked={form.active} onChange={(v) => setForm({ ...form, active: v })} /></div>
           {error && <p role="alert" className="mt-4 border border-[var(--burg)] bg-[var(--error-bg)] px-4 py-3 text-sm text-[var(--burg)]">{error}</p>}
@@ -632,16 +633,16 @@ function OrderDetailAdmin({ order, token, notify, refreshAll }: { order: Order; 
           {status === "cancelled" && order.status !== "cancelled" && (
             <>
               <label className="field-label" htmlFor={`order-cancel-${order.id}`}>Cancellation Reason *</label>
-              <input {...FIELDS.adminUpdateOrder.cancelReason} id={`order-cancel-${order.id}`} className="field" value={cancelReason} required
+              <input name="cancelReason" id={`order-cancel-${order.id}`} className="field" value={cancelReason} required
                 onChange={(e) => setCancelReason(e.target.value)} placeholder="Why is this order being cancelled?" />
               <p className="mt-1 text-xs text-[var(--ink2)]">Stock for this order will be restored automatically.</p>
             </>
           )}
           <label className="field-label" htmlFor={`order-est-${order.id}`}>Delivery Estimate (shown to customer)</label>
-          <input {...FIELDS.adminUpdateOrder.deliveryEstimate} id={`order-est-${order.id}`} className="field" value={estimate}
+          <input name="deliveryEstimate" id={`order-est-${order.id}`} className="field" value={estimate}
             onChange={(e) => setEstimate(e.target.value)} placeholder="e.g. 3–5 working days" />
           <label className="field-label" htmlFor={`order-msg-${order.id}`}>Delivery Message (shown to customer)</label>
-          <textarea {...FIELDS.adminUpdateOrder.deliveryMessage} id={`order-msg-${order.id}`} className="field" value={message}
+          <textarea name="deliveryMessage" id={`order-msg-${order.id}`} className="field" value={message}
             onChange={(e) => setMessage(e.target.value)} placeholder="Any message about this delivery…" />
           {error && <p role="alert" className="mt-3 border border-[var(--burg)] bg-[var(--error-bg)] px-4 py-3 text-sm text-[var(--burg)]">{error}</p>}
           <button type="submit" className="btn solid mt-5" disabled={save.isPending}>{save.isPending ? "Saving…" : "Save Order Update"}</button>
@@ -714,7 +715,7 @@ function ReturnsAdmin({ data, token, notify, refreshAll }: { data: AdminData; to
     },
     onError: (e) => setError(errMsg(e)),
   });
-  const customerName = (id: number) => data.customers.find((c) => c.id === id)?.name ?? "";
+  const customerName = (id: string) => data.customers.find((c) => c.id === id)?.name ?? "";
   return (
     <div>
       <AdminHead title="Return / Refund Requests" sub="Customers can request a return/refund on delivered orders. Approve or reject each request, then mark the refund paid when it is sent." />
@@ -732,7 +733,7 @@ function ReturnsAdmin({ data, token, notify, refreshAll }: { data: AdminData; to
               <p className="mt-2 text-sm"><span className="font-ui font-semibold">Reason:</span> {r.reason}</p>
               {r.adminNote && <p className="mt-1 text-sm text-[var(--ink2)]">Admin note: {r.adminNote}</p>}
               <label className="field-label" htmlFor={`return-note-${r.id}`}>Admin Note (shown to customer)</label>
-              <input {...FIELDS.adminUpdateReturn.adminNote} id={`return-note-${r.id}`} className="field" value={notes[r.id] ?? r.adminNote}
+              <input name="adminNote" id={`return-note-${r.id}`} className="field" value={notes[r.id] ?? r.adminNote}
                 onChange={(e) => setNotes({ ...notes, [r.id]: e.target.value })} placeholder="Optional note for the customer" />
               <div className="mt-4 flex flex-wrap gap-2">
                 {r.status === "requested" && (
@@ -757,7 +758,7 @@ function ReturnsAdmin({ data, token, notify, refreshAll }: { data: AdminData; to
 }
 
 function CustomersAdmin({ data }: { data: AdminData }) {
-  const orderCount = (id: number) => data.orders.filter((o) => o.customerId === id).length;
+  const orderCount = (id: string) => data.orders.filter((o) => o.customerId === id).length;
   return (
     <div>
       <AdminHead title="Customers" sub="Accounts created in the store. An account is required before an order can be placed." />
@@ -803,17 +804,17 @@ function ContentAdmin({ data, token, notify, refreshAll }: { data: AdminData; to
     onError: (e) => setError(errMsg(e)),
   });
   const contentFields = {
-    storeName: FIELDS.adminSaveContent.storeName,
-    announcement: FIELDS.adminSaveContent.announcement,
-    heroHeading: FIELDS.adminSaveContent.heroHeading,
-    heroText: FIELDS.adminSaveContent.heroText,
-    heritageHeading: FIELDS.adminSaveContent.heritageHeading,
-    heritageText: FIELDS.adminSaveContent.heritageText,
-    environmentHeading: FIELDS.adminSaveContent.environmentHeading,
-    environmentText: FIELDS.adminSaveContent.environmentText,
-    printingHeading: FIELDS.adminSaveContent.printingHeading,
-    printingText: FIELDS.adminSaveContent.printingText,
-    footerText: FIELDS.adminSaveContent.footerText,
+    storeName: { name: "storeName" },
+    announcement: { name: "announcement" },
+    heroHeading: { name: "heroHeading" },
+    heroText: { name: "heroText" },
+    heritageHeading: { name: "heritageHeading" },
+    heritageText: { name: "heritageText" },
+    environmentHeading: { name: "environmentHeading" },
+    environmentText: { name: "environmentText" },
+    printingHeading: { name: "printingHeading" },
+    printingText: { name: "printingText" },
+    footerText: { name: "footerText" },
   } as const;
   const text = (key: keyof typeof contentFields, label: string, rows = 0) => (
     <div>
@@ -902,24 +903,24 @@ function SettingsAdmin({ data, token, notify, refreshAll }: { data: AdminData; t
         onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
         <h4 className="font-display text-[26px] font-semibold">Contact Details (Admin adds)</h4>
         <label className="field-label" htmlFor="set-phone">Contact Phone</label>
-        <input {...FIELDS.adminSaveSettings.contactPhone} id="set-phone" className="field" type="tel" value={form.contactPhone} placeholder="Phone number to show in the store"
+        <input name="contactPhone" id="set-phone" className="field" type="tel" value={form.contactPhone} placeholder="Phone number to show in the store"
           onChange={(e) => setForm({ ...form, contactPhone: e.target.value })} />
         <label className="field-label" htmlFor="set-email">Contact Email</label>
-        <input {...FIELDS.adminSaveSettings.contactEmail} id="set-email" className="field" type="email" value={form.contactEmail} placeholder="Email to show in the store"
+        <input name="contactEmail" id="set-email" className="field" type="email" value={form.contactEmail} placeholder="Email to show in the store"
           onChange={(e) => setForm({ ...form, contactEmail: e.target.value })} />
         <label className="field-label" htmlFor="set-address">Contact Address</label>
-        <textarea {...FIELDS.adminSaveSettings.contactAddress} id="set-address" className="field" value={form.contactAddress} placeholder="Address to show in the store"
+        <textarea name="contactAddress" id="set-address" className="field" value={form.contactAddress} placeholder="Address to show in the store"
           onChange={(e) => setForm({ ...form, contactAddress: e.target.value })} />
         <h4 className="font-display mt-10 text-[26px] font-semibold">Delivery</h4>
         <div className="grid gap-x-6 sm:grid-cols-2">
           <div>
             <label className="field-label" htmlFor="set-delivery">Delivery Charge (Rs.)</label>
-            <input {...FIELDS.adminSaveSettings.deliveryCharge} id="set-delivery" className="field" inputMode="numeric" value={form.deliveryCharge}
+            <input name="deliveryCharge" id="set-delivery" className="field" inputMode="numeric" value={form.deliveryCharge}
               onChange={(e) => setForm({ ...form, deliveryCharge: e.target.value })} />
           </div>
           <div>
             <label className="field-label" htmlFor="set-free">Free Delivery Above (Rs., 0 = off)</label>
-            <input {...FIELDS.adminSaveSettings.freeDeliveryThreshold} id="set-free" className="field" inputMode="numeric" value={form.freeDeliveryThreshold}
+            <input name="freeDeliveryThreshold" id="set-free" className="field" inputMode="numeric" value={form.freeDeliveryThreshold}
               onChange={(e) => setForm({ ...form, freeDeliveryThreshold: e.target.value })} />
           </div>
         </div>
@@ -934,10 +935,10 @@ function SettingsAdmin({ data, token, notify, refreshAll }: { data: AdminData; t
         onSubmit={(e) => { e.preventDefault(); changePassword.mutate(); }}>
         <h4 className="font-display text-[26px] font-semibold">Change Admin Password</h4>
         <label className="field-label" htmlFor="set-current-pw">Current Admin Password</label>
-        <input {...FIELDS.adminChangePassword.currentPassword} id="set-current-pw" className="field" type="password" autoComplete="current-password"
+        <input name="currentPassword" id="set-current-pw" className="field" type="password" autoComplete="current-password"
           value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} />
         <label className="field-label" htmlFor="set-new-pw">New Admin Password</label>
-        <input {...FIELDS.adminChangePassword.newPassword} id="set-new-pw" className="field" type="password" autoComplete="new-password"
+        <input name="newPassword" id="set-new-pw" className="field" type="password" autoComplete="new-password"
           value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
         {passwordError && <p role="alert" className="mt-4 border border-[var(--burg)] bg-[var(--error-bg)] px-4 py-3 text-sm text-[var(--burg)]">{passwordError}</p>}
         <button type="submit" className="btn mt-6" disabled={changePassword.isPending}>
