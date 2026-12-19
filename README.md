@@ -55,7 +55,7 @@ The backend runs in two modes:
 ### 1. Supabase (separate project for KLR)
 
 1. Create/open the KLR Supabase project.
-2. Dashboard → SQL Editor → run `supabase/schema.sql`, then `supabase/seed.sql`.
+2. Dashboard → SQL Editor → run `supabase/schema.sql`, then `supabase/seed.sql` for a new project. Apply the files in `supabase/migrations/` in order. For an existing project, apply only the pending migrations.
 3. Authentication → Providers → Email: for instant sign-up without an email
    confirmation step, turn **Confirm email** OFF (otherwise customers/Admin
    must confirm by email before first sign-in).

@@ -38,6 +38,25 @@ async function req(path, { method = "GET", token, body } = {}) {
     const reg = await req("/api/auth/register", { method: "POST", body: { name: "Test", email: "c@test.local", phone: "0300", password: "secret1" } });
     const ct = reg.data.token;
     check("customer register", Boolean(ct));
+    const visit = (sessionId) => req("/api/visits", { method: "POST", body: { sessionId } });
+    const session = "29e8532d-1b40-4844-b671-6ea9b218b194";
+    check("invalid visit ID rejected", (await visit("invalid")).status === 400);
+    const hits = await Promise.all([visit(session), visit(session), visit("356360bd-aeb4-4bf1-92fc-2a484805ffd0")]);
+    check("valid visits recorded", hits.every((hit) => hit.status === 204));
+    const dashboard = await req("/api/admin/data", { token: at });
+    check("daily and lifetime visit counts deduplicate refreshes", dashboard.data.visits.today === 2 && dashboard.data.visits.total === 2);
+    check("visitor counts unavailable to customer", (await req("/api/admin/data", { token: ct })).status === 403);
+
+    const offer = { heroOfferEnabled: true, heroOfferTitle: "Weekend offer", heroOfferText: "Selected books", heroOfferImageRef: "https://example.test/offer.jpg" };
+    const saveOffer = (token, body) => req("/api/admin/content", { method: "POST", token, body });
+    check("customer cannot change hero offer", (await saveOffer(ct, offer)).status === 403);
+    check("admin can enable hero offer", (await saveOffer(at, offer)).status === 200);
+    const offerView = (await req("/api/store")).data.settings;
+    check("store exposes offer without replacing its configured hero", offerView.heroOfferEnabled === true && offerView.heroOfferTitle === offer.heroOfferTitle && offerView.heroOfferImageUrl === offer.heroOfferImageRef && offerView.heroImageRef === store.data.settings.heroImageRef);
+    check("admin can disable offer and preserve its draft", (await saveOffer(at, { heroOfferEnabled: false })).status === 200
+      && (await req("/api/store")).data.settings.heroOfferEnabled === false
+      && (await req("/api/store")).data.settings.heroOfferTitle === offer.heroOfferTitle);
+
     const order = (items, paymentMethod = "cod") => req("/api/orders", {
       method: "POST", token: ct,
       body: { items, paymentMethod, name: "Test", phone: "0300", address: "Street 1", area: "", deliveryLocation: "" },

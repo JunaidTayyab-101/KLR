@@ -8,6 +8,8 @@ import { withPublisherCopy } from "./publisher";
 export interface Settings {
   storeName: string; announcement: string; heroHeading: string; heroText: string;
   heroImageRef: string; heroImageUrl: string | null;
+  heroOfferEnabled?: boolean; heroOfferTitle?: string; heroOfferText?: string;
+  heroOfferImageRef?: string; heroOfferImageUrl?: string | null;
   heritageHeading: string; heritageText: string;
   environmentHeading: string; environmentText: string;
   printingHeading: string; printingText: string;
@@ -50,6 +52,7 @@ export interface StoreData {
 export interface AdminData {
   settings: Settings; categories: Category[]; books: Book[];
   orders: Order[]; returns: ReturnReq[];
+  visits?: { today: number; total: number } | null;
   customers: { id: string; name: string; email: string; phone: string; createdAt: string }[];
   stats: {
     totalOrders: number; revenue: number; totalBooks: number; totalCustomers: number;
@@ -99,6 +102,16 @@ async function supabaseSignIn(email: string, password: string) {
 }
 
 export const api = {
+  recordVisit: async (sessionId: string) => {
+    const response = await fetch(API_URL + "/api/visits", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId }),
+      keepalive: true,
+    });
+    if (!response.ok) throw new Error("Visit could not be recorded.");
+  },
+
   getStore: (_args: Record<string, never>) => req<StoreData>("/api/store").then(withPublisherCopy),
 
   register: async (args: { name: string; email: string; phone: string; password: string }) => {
@@ -182,7 +195,7 @@ export const api = {
   }) => req<{ ok: boolean }>(`/api/admin/orders/${args.orderId}`, { method: "POST", token: args.token, body: args }),
   adminUpdateReturn: (args: { token: string; returnId: number; status: ReturnReq["status"]; adminNote: string }) =>
     req<{ ok: boolean }>(`/api/admin/returns/${args.returnId}`, { method: "POST", token: args.token, body: args }),
-  adminSaveContent: (args: { token: string } & Record<string, string>) =>
+  adminSaveContent: (args: { token: string } & Record<string, string | boolean>) =>
     req<{ ok: boolean }>("/api/admin/content", { method: "POST", token: args.token, body: args }),
   adminSaveSettings: (args: {
     token: string; contactPhone: string; contactEmail: string; contactAddress: string;

@@ -18,6 +18,8 @@ const SUPABASE_URL = process.env.SUPABASE_URL || "";
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "";
 const SUPABASE_MODE = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 const PORT = Number(process.env.PORT || 4000);
+const demoVisits = new Map();
+const pakistanDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Karachi", dateStyle: "short" });
 
 const app = express();
 app.use(express.json({ limit: "15mb" }));
@@ -40,7 +42,7 @@ function fail(status, message) { const e = new Error(message); e.status = status
 // ---------------- shared mapping ----------------
 function publicSettings(s) {
   const img = (ref) => (!ref || ref.startsWith("demo:") ? null : ref);
-  return { ...s, heroImageUrl: img(s.heroImageRef), printingImageUrl: img(s.printingImageRef), logoUrl: img(s.logoRef) };
+  return { ...s, heroImageUrl: img(s.heroImageRef), heroOfferImageUrl: img(s.heroOfferImageRef), printingImageUrl: img(s.printingImageRef), logoUrl: img(s.logoRef) };
 }
 function mapBook(b, catNames) {
   return {
@@ -246,6 +248,22 @@ async function sbOrdersWithItems(sb, query) {
 }
 
 // ---------------- public ----------------
+app.post("/api/visits", wrap(async (req, res) => {
+  const sessionId = req.body?.sessionId;
+  if (typeof sessionId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sessionId)) {
+    throw fail(400, "Invalid visit session.");
+  }
+  if (SUPABASE_MODE) {
+    const { error } = await sbClient().rpc("record_store_visit", { p_session_id: sessionId });
+    if (error) throw fail(503, "Visit counting is temporarily unavailable.");
+  } else {
+    const day = pakistanDate.format(new Date());
+    if (!demoVisits.has(day)) demoVisits.set(day, new Set());
+    demoVisits.get(day).add(sessionId.toLowerCase());
+  }
+  res.sendStatus(204);
+}));
+
 app.get("/api/health", (_req, res) => res.json({ ok: true, mode: SUPABASE_MODE ? "supabase" : "demo" }));
 
 app.get("/api/store", wrap(async (_req, res) => {
@@ -500,6 +518,8 @@ app.get("/api/admin/data", wrap(async (req, res) => {
       categories: demo.categories.map(mapCategory), books, orders,
       returns: [...demo.returns].sort((a, b) => b.id - a.id).map((r) => mapReturn(r, numbers)),
       customers, stats: adminStats(books, orders, customers),
+      visits: { today: demoVisits.get(pakistanDate.format(new Date()))?.size ?? 0,
+        total: [...demoVisits.values()].reduce((sum, visits) => sum + visits.size, 0) },
     });
   }
   const sb = auth.sb;
@@ -507,9 +527,10 @@ app.get("/api/admin/data", wrap(async (req, res) => {
     sbSettings(sb), sbCatalogue(sb, { activeOnly: false }),
     sbOrdersWithItems(sb, sb.from("orders").select("*").order("id", { ascending: false })),
   ]);
-  const [{ data: rets }, { data: profiles }] = await Promise.all([
+  const [{ data: rets }, { data: profiles }, visitResult] = await Promise.all([
     sb.from("return_requests").select("*").order("id", { ascending: false }),
     sb.from("profiles").select("*").eq("role", "customer").order("created_at", { ascending: false }),
+    sb.rpc("admin_store_visit_counts"),
   ]);
   const numbers = new Map(orders.map((o) => [o.id, o.orderNumber]));
   const customers = (profiles || []).map((p) => ({
@@ -520,6 +541,7 @@ app.get("/api/admin/data", wrap(async (req, res) => {
     books: catalogue.books, orders,
     returns: (rets || []).map((r) => mapReturn(r, numbers)),
     customers, stats: adminStats(catalogue.books, orders, customers),
+    visits: visitResult.error ? null : visitResult.data,
   });
 }));
 
@@ -676,6 +698,10 @@ app.post("/api/admin/content", wrap(async (req, res) => {
     "printingHeading", "printingText", "printingImageRef", "footerText", "logoRef"];
   const patch = {};
   for (const k of keys) if (typeof b[k] === "string") patch[k] = b[k];
+  if (typeof b.heroOfferEnabled === "boolean") patch.heroOfferEnabled = b.heroOfferEnabled;
+  for (const [key, max] of [["heroOfferTitle", 100], ["heroOfferText", 240], ["heroOfferImageRef", 2_000_000]]) {
+    if (typeof b[key] === "string") patch[key] = b[key].trim().slice(0, max);
+  }
   await saveSettingsPatch(req, patch);
   res.json({ ok: true });
 }));

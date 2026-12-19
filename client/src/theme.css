@@ -295,11 +295,78 @@ input, select, textarea { font-size: 16px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .publisher-hero-copy h1 { animation: klr-heading-in 680ms cubic-bezier(.2, .65, .3, 1) both; }
-  .publisher-hero-actions { animation: klr-heading-in 600ms 120ms cubic-bezier(.2, .65, .3, 1) both; }
-  .publisher-hero-actions .btn:focus-visible { animation: none; }
+  .publisher-hero-copy > p { animation: klr-heading-in 580ms 100ms cubic-bezier(.2, .65, .3, 1) both; }
+  .publisher-hero-actions { animation: klr-heading-in 560ms 220ms cubic-bezier(.2, .65, .3, 1) both; }
+  .publisher-hero-visual img[data-reveal="true"] {
+    animation: klr-photo-reveal 850ms cubic-bezier(.22, .72, .25, 1) both;
+  }
+  .publisher-hero-actions:focus-within { animation: none; }
 }
 
 @keyframes klr-announcement-right {
   from { transform: translateX(-100%); }
   to { transform: translateX(100cqw); }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-notice="login"] {
+    animation: klr-login-welcome 5s both;
+  }
+  [data-notice="login"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--gold-on-dark);
+    transform-origin: left;
+    animation: klr-login-progress 5s linear both;
+    pointer-events: none;
+  }
+  [data-notice="login"]:focus-within { animation: none; }
+}
+
+@keyframes klr-login-welcome {
+  0% { opacity: 0; transform: translateY(12px); }
+  6%, 94% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(4px); }
+}
+
+@keyframes klr-login-progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.publisher-hero-visual { position: relative; }
+.hero-offer {
+  padding: 16px;
+  background: var(--burg2);
+  color: var(--on-dark);
+  overflow-wrap: anywhere;
+}
+.hero-offer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--on-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hero-offer-link:focus-visible { outline-color: var(--on-dark); }
+@media (min-width: 640px) {
+  .hero-offer { position: absolute; inset: auto 16px 16px; max-width: min(86%, 440px); }
+}
+
+.admin-shell { align-items: start; }
+.admin-sidebar { background: var(--burg2); color: var(--on-dark); }
+.admin-sidebar .label-sm { color: var(--gold-on-dark); }
+.admin-sidebar .admin-nav-item { color: var(--on-dark); border-inline-start: 2px solid transparent; }
+.admin-sidebar .admin-nav-item:hover,
+.admin-sidebar .admin-nav-item[aria-current="page"] { background: rgb(255 255 255 / .11); border-inline-start-color: var(--gold-on-dark); }
+.admin-sidebar .btn,
+.admin-sidebar button:focus-visible { color: var(--on-dark); border-color: var(--gold-on-dark); outline-color: var(--gold-on-dark); }
+.admin-workspace { background: var(--paper); }
+.admin-traffic { background: var(--paper2); border-top: 2px solid var(--brass2); }
+.admin-metric { border-top: 2px solid var(--brass2); }
+.admin-metric:hover { border-color: var(--rule2); background: var(--paper2); }
+.admin-page-heading h3 { font-size: clamp(34px, 4vw, 52px); }

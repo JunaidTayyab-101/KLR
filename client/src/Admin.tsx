@@ -200,8 +200,8 @@ export function AdminPanel({ setupNeeded, notify, onExit, refreshStore, theme, t
 
   const data = dataQuery.data;
   return (
-    <div className="mx-auto grid w-full max-w-[1320px] gap-0 px-0 md:grid-cols-[240px_1fr] md:px-6 md:py-8">
-      <aside className="border-b border-[var(--rule)] bg-[var(--paper2)] px-4 py-4 md:border md:border-[var(--rule)] md:px-0 md:py-6">
+    <div className="admin-shell mx-auto grid w-full max-w-[1440px] gap-0 md:grid-cols-[220px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)] md:p-6">
+      <aside className="admin-sidebar border-b border-[var(--rule)] px-4 py-4 md:px-0 md:py-6">
         <div className="px-2 md:px-6">
           <p className="label-sm text-[var(--brass)]">KLR Law Publications</p>
           <h2 className="font-display text-[30px] font-semibold leading-tight">Admin Panel</h2>
@@ -213,7 +213,7 @@ export function AdminPanel({ setupNeeded, notify, onExit, refreshStore, theme, t
               ? data.returns.filter((r) => r.status === "requested").length : 0;
             return (
               <button key={t.key} type="button" onClick={() => setTab(t.key)} aria-current={tab === t.key ? "page" : undefined}
-                className={`flex min-h-[44px] items-center gap-2.5 px-3 py-2 text-left font-ui text-[13px] font-semibold tracking-wide md:px-6 ${tab === t.key ? "bg-[var(--burg-solid)] text-[#fbf7ee]" : "text-[var(--ink2)] hover:text-[var(--burg)]"}`}>
+                className={`admin-nav-item flex min-h-[44px] items-center gap-2.5 px-3 py-2 text-left font-ui text-[13px] font-semibold tracking-wide md:px-6 ${tab === t.key ? "bg-[var(--burg-solid)] text-[#fbf7ee]" : "text-[var(--ink2)] hover:text-[var(--burg)]"}`}>
                 <Icon size={16} /> {t.label}
                 {badge > 0 && <span className="ml-auto bg-[var(--brass2)] px-2 py-0.5 font-ui text-[11px] font-bold text-[#2a1d18]">{badge}</span>}
               </button>
@@ -232,7 +232,7 @@ export function AdminPanel({ setupNeeded, notify, onExit, refreshStore, theme, t
             }}><LogOut size={14} /> Sign Out</button>
         </div>
       </aside>
-      <main className="min-w-0 px-4 py-6 md:px-8 md:py-2">
+      <main className="admin-workspace min-w-0 px-4 py-6 md:px-8 md:py-7">
         {dataQuery.isPending && <p className="py-16 text-center font-display text-[26px] italic text-[var(--ink2)]">Loading Admin Panel…</p>}
         {data && tab === "dashboard" && <Dashboard data={data} go={setTab} />}
         {data && tab === "books" && <BooksAdmin data={data} token={token} notify={notify} refreshAll={refreshAll} />}
@@ -249,7 +249,7 @@ export function AdminPanel({ setupNeeded, notify, onExit, refreshStore, theme, t
 
 function AdminHead({ title, sub }: { title: string; sub?: string }) {
   return (
-    <div className="mb-6">
+    <div className="admin-page-heading mb-6">
       <h3 className="font-display text-[36px] font-semibold leading-tight">{title}</h3>
       {sub && <p className="mt-1 max-w-[70ch] text-sm text-[var(--ink2)]">{sub}</p>}
       <div className="sec-rule mt-4" />
@@ -271,12 +271,31 @@ function Dashboard({ data, go }: { data: AdminData; go: (t: AdminTab) => void })
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {cards.map((c) => (
           <button key={c.label} type="button" onClick={() => go(c.tab)} aria-label={`${c.label}: ${c.value}. Open ${c.tab}`}
-            className="border border-[var(--rule)] bg-[var(--paper3)] p-5 text-left">
+            className="admin-metric border border-[var(--rule)] bg-[var(--paper3)] p-4 text-left lg:p-5">
             <span className="label-sm block text-[var(--brass)]">{c.label}</span>
             <span className="font-display mt-2 block text-[34px] font-bold leading-none text-[var(--burg)]">{c.value}</span>
           </button>
         ))}
       </div>
+      <section aria-label="Store visits" className="admin-traffic mt-6 border border-[var(--rule)] p-5">
+        <h3 className="font-display text-[30px] font-semibold">Store visits</h3>
+        {data.visits ? (
+          <>
+            <dl className="mt-3 grid grid-cols-2 gap-4">
+              {[
+                { label: "Today", count: data.visits.today },
+                { label: "Total visits", count: data.visits.total },
+              ].map(({ label, count }) => (
+                <div key={label}>
+                  <dt className="font-ui text-sm text-[var(--ink2)]">{label}</dt>
+                  <dd className="font-display text-[36px] font-bold text-[var(--burg)]">{count.toLocaleString("en-PK")}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-2 text-xs text-[var(--ink2)]">One visit per browser session per day. Days reset at midnight Pakistan time.</p>
+          </>
+        ) : <p className="mt-2 text-sm text-[var(--ink2)]">Visit statistics are unavailable.</p>}
+      </section>
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
         <section aria-label="Recent orders">
           <h4 className="font-display text-[26px] font-semibold">Recent Orders</h4>
@@ -783,6 +802,9 @@ function ContentAdmin({ data, token, notify, refreshAll }: { data: AdminData; to
   const [form, setForm] = useState({
     storeName: s.storeName, announcement: s.announcement, heroHeading: s.heroHeading, heroText: s.heroText,
     heroImageRef: s.heroImageRef, heroImageUrl: s.heroImageUrl,
+    heroOfferEnabled: s.heroOfferEnabled ?? false, heroOfferTitle: s.heroOfferTitle ?? "",
+    heroOfferText: s.heroOfferText ?? "", heroOfferImageRef: s.heroOfferImageRef ?? "",
+    heroOfferImageUrl: s.heroOfferImageUrl ?? null,
     heritageHeading: s.heritageHeading, heritageText: s.heritageText,
     environmentHeading: s.environmentHeading, environmentText: s.environmentText,
     printingHeading: s.printingHeading, printingText: s.printingText,
@@ -794,6 +816,8 @@ function ContentAdmin({ data, token, notify, refreshAll }: { data: AdminData; to
     mutationFn: () => api.adminSaveContent({
       token, storeName: form.storeName, announcement: form.announcement, heroHeading: form.heroHeading,
       heroText: form.heroText, heroImageRef: form.heroImageRef, heritageHeading: form.heritageHeading,
+      heroOfferEnabled: form.heroOfferEnabled, heroOfferTitle: form.heroOfferTitle,
+      heroOfferText: form.heroOfferText, heroOfferImageRef: form.heroOfferImageRef,
       heritageText: form.heritageText, environmentHeading: form.environmentHeading,
       environmentText: form.environmentText, printingHeading: form.printingHeading,
       printingText: form.printingText, printingImageRef: form.printingImageRef,
@@ -807,6 +831,8 @@ function ContentAdmin({ data, token, notify, refreshAll }: { data: AdminData; to
     announcement: { name: "announcement" },
     heroHeading: { name: "heroHeading" },
     heroText: { name: "heroText" },
+    heroOfferTitle: { name: "heroOfferTitle", maxLength: 100 },
+    heroOfferText: { name: "heroOfferText", maxLength: 240 },
     heritageHeading: { name: "heritageHeading" },
     heritageText: { name: "heritageText" },
     environmentHeading: { name: "environmentHeading" },
@@ -843,6 +869,20 @@ function ContentAdmin({ data, token, notify, refreshAll }: { data: AdminData; to
         {text("heroText", "Hero Text", 110)}
         <ImageField label="Hero Image" valueRef={form.heroImageRef} previewUrl={form.heroImageUrl} token={token} notify={notify}
           onChange={(ref, url) => setForm({ ...form, heroImageRef: ref, heroImageUrl: url })} />
+        <fieldset className="admin-traffic mt-8 border border-[var(--rule)] px-4 pb-5 pt-2 sm:px-6">
+          <legend className="px-2 font-display text-[28px] font-semibold">Hero offer</legend>
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 font-ui text-sm font-semibold">
+            <input type="checkbox" checked={form.heroOfferEnabled}
+              onChange={(event) => setForm({ ...form, heroOfferEnabled: event.target.checked })} />
+            Show offer on the homepage
+          </label>
+          <p className="text-sm text-[var(--ink2)]">Add an image to replace the hero photo for this offer. Without an image, the offer appears over the existing hero photo. Set sale prices under Books.</p>
+          {text("heroOfferTitle", "Offer title")}
+          {text("heroOfferText", "Offer details", 96)}
+          <ImageField label="Offer image (optional)" valueRef={form.heroOfferImageRef} previewUrl={form.heroOfferImageUrl}
+            token={token} notify={notify}
+            onChange={(ref, url) => setForm({ ...form, heroOfferImageRef: ref, heroOfferImageUrl: url })} />
+        </fieldset>
         <h4 className="font-display mt-10 text-[26px] font-semibold">Heritage / About</h4>
         {text("heritageHeading", "Heritage Heading")}
         {text("heritageText", "Heritage Text", 130)}

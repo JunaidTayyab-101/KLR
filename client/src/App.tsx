@@ -2,7 +2,7 @@ import { createContext, Fragment, useContext, useEffect, useMemo, useState } fro
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
 ArrowLeft, ArrowRight, ChevronDown, Heart, Mail, MapPin, Menu, Package, Pause, Phone, Play, Search,
-ShoppingBag, SlidersHorizontal, Trash2, User, X
+ShoppingBag, SlidersHorizontal, Trash2, User, X, CircleCheck
 } from "lucide-react";
 import { api } from "./api";
 import {
@@ -49,7 +49,7 @@ interface ShopCtx {
   orders: Order[]; returns: ReturnReq[]; ordersLoading: boolean;
   lastOrder: Order | null;
   onOrderPlaced: (order: Order, wasBuyNow: boolean) => void;
-  notify: (msg: string) => void;
+  notify: (msg: string, kind?: "login") => void;
   refreshAll: () => void;
 }
 const Ctx = createContext<ShopCtx | null>(null);
@@ -91,9 +91,24 @@ export function App() {
   const [buyNow, setBuyNow] = useState<CartItem | null>(null);
   const [customerToken, setCustomerToken] = useState(() => localStorage.getItem("klr-customer-token") ?? "");
   const [lastOrder, setLastOrder] = useState<Order | null>(null);
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState<{ message: string; kind?: "login" } | null>(null);
 
   const storeQuery = useQuery({ queryKey: ["store"], queryFn: () => api.getStore({}) });
+  const countStoreVisit = storeQuery.isSuccess && view !== "admin";
+  useEffect(() => {
+    if (!countStoreVisit) return;
+    try {
+      const key = "klr-visit-session";
+      let sessionId = sessionStorage.getItem(key);
+      if (!sessionId) {
+        sessionId = crypto.randomUUID();
+        sessionStorage.setItem(key, sessionId);
+      }
+      api.recordVisit(sessionId).catch(() => {});
+    } catch {
+      // Analytics stays optional when browser storage is unavailable.
+    }
+  }, [countStoreVisit]);
   const meQuery = useQuery({
     queryKey: ["me", customerToken],
     queryFn: () => api.me({ token: customerToken }),
@@ -119,7 +134,7 @@ export function App() {
   useEffect(() => { window.scrollTo({ top: 0 }); }, [view, selectedBookId, accountTab]);
   useEffect(() => {
     if (!notice) return;
-    const t = setTimeout(() => setNotice(""), 4200);
+    const t = setTimeout(() => setNotice(null), notice.kind === "login" ? 5000 : 4200);
     return () => clearTimeout(t);
   }, [notice]);
   // If the stored session is no longer valid, forget it (persistent login otherwise).
@@ -136,7 +151,7 @@ export function App() {
     [data, selectedBookId],
   );
 
-  function notify(msg: string) { setNotice(msg); }
+  function notify(message: string, kind?: "login") { setNotice({ message, kind }); }
   function refreshAll() {
     queryClient.invalidateQueries({ queryKey: ["store"] });
     queryClient.invalidateQueries({ queryKey: ["my-orders"] });
@@ -269,10 +284,13 @@ export function App() {
           </>
         )}
         {notice && (
-          <div role="status" aria-live="polite"
+          <div role="status" aria-live="polite" data-notice={notice.kind}
             className="fixed inset-x-4 bottom-4 z-[80] mx-auto flex max-w-[560px] items-center justify-between gap-4 border border-[var(--brass2)] bg-[var(--burg2)] px-5 py-4 text-[#fbf4e2] shadow-lg pb-safe">
-            <p className="text-sm leading-snug">{notice}</p>
-            <button type="button" aria-label="Dismiss message" className="grid h-10 w-10 shrink-0 place-items-center" onClick={() => setNotice("")}>
+            <div className="flex min-w-0 items-center gap-3">
+              {notice.kind === "login" && <CircleCheck className="shrink-0 text-[var(--gold-on-dark)]" size={23} aria-hidden="true" />}
+              <p className="min-w-0 break-words text-sm leading-snug">{notice.message}</p>
+            </div>
+            <button type="button" aria-label="Dismiss message" className="grid h-10 w-10 shrink-0 place-items-center" onClick={() => setNotice(null)}>
               <X size={18} />
             </button>
           </div>
@@ -1119,6 +1137,9 @@ function Home() {
   const shop = useShop();
   const goToCategory = useGoCategory();
   const s = shop.data.settings;
+  const hasOffer = s.heroOfferEnabled && Boolean(s.heroOfferTitle || s.heroOfferText || s.heroOfferImageUrl);
+  const heroImage = (hasOffer && s.heroOfferImageUrl) || s.heroImageUrl || libraryImg;
+  const [loadedHero, setLoadedHero] = useState<string | null>(null);
   const latest = shop.data.books.filter((b) => b.latest).slice(0, 4);
   const featured = shop.data.books.filter((b) => b.featured).slice(0, 4);
   const hasContact = !!(s.contactPhone || s.contactEmail || s.contactAddress);
@@ -1137,9 +1158,21 @@ function Home() {
             </div>
           </div>
           <figure className="publisher-hero-visual">
-            <img src={s.heroImageUrl ?? libraryImg}
-              alt={s.heroImageUrl ? "KLR Law Publications collection" : "Leather-bound law volumes on wooden library shelves"}
+            <img key={heroImage} src={heroImage}
+              data-reveal={loadedHero === heroImage}
+              onLoad={() => setLoadedHero(heroImage)}
+              alt={hasOffer && s.heroOfferImageUrl ? (s.heroOfferTitle || "KLR homepage offer") : s.heroImageUrl ? "KLR Law Publications collection" : "Leather-bound law volumes on wooden library shelves"}
               fetchPriority="high" />
+            {hasOffer && (
+              <figcaption className="hero-offer">
+                {s.heroOfferTitle && <p className="font-display text-[clamp(24px,3vw,39px)] font-semibold leading-tight">{s.heroOfferTitle}</p>}
+                {s.heroOfferText && <p className="mt-1 text-sm leading-relaxed">{s.heroOfferText}</p>}
+                <button type="button" className="hero-offer-link mt-2 font-ui text-sm font-bold"
+                  onClick={() => shop.go("catalogue")}>
+                  Shop the offer <ArrowRight size={16} aria-hidden="true" />
+                </button>
+              </figcaption>
+            )}
           </figure>
         </div>
       </section>
@@ -1634,7 +1667,7 @@ function AuthPage() {
     onSuccess: (res) => {
       shop.onAuth(res.token);
       setError("");
-      shop.notify(mode === "create" ? "Your account is created. Welcome to KLR Law Publications." : `Welcome back, ${res.customer.name}.`);
+      shop.notify(mode === "create" ? "Your account is created. Welcome to KLR Law Publications." : `Welcome back, ${res.customer.name}.`, mode === "signin" ? "login" : undefined);
       if (shop.buyNow || shop.cart.length > 0) shop.go("checkout");
       else { shop.setAccountTab("account"); shop.go("account"); }
     },
