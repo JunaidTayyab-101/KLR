@@ -11,6 +11,7 @@ errMsg, fmtDate, maxQty, rs, stockLabel, RETURN_LABEL,
 type Book, type CartItem, type Category, type Customer, type Order, type ReturnReq, type StoreData,
 } from "./lib";
 import { AdminPanel, ThemeToggle } from "./Admin";
+import { AskAssistant } from "./Assistant";
 import libraryImg from "./assets/library.jpg";
 import readingRoomImg from "./assets/reading-room.jpg";
 import volumesImg from "./assets/volumes.jpg";
@@ -246,6 +247,16 @@ export function App() {
             {view === "account" && <AccountPage />}
             {view === "confirmation" && <ConfirmationPage />}
             <Footer />
+            <AskAssistant
+              ctx={{
+                settings: data.settings, categories: data.categories, books: data.books,
+                orders: ordersQuery.data?.orders ?? [], signedIn: !!customer,
+                cartCount: cart.reduce((n, i) => n + i.qty, 0),
+              }}
+              onOpenBook={(id) => { setSelectedBookId(id); setView("book"); }}
+              onAdd={(book) => addToCart(book)}
+              onGo={(v) => setView(v)}
+            />
           </>
         )}
         {notice && (

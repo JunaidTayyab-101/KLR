@@ -228,7 +228,7 @@ export function BookCard({ book, wished, onOpen, onAdd, onWish }: {
   return (
     <article className="group flex h-full flex-col border border-[var(--rule)] bg-[var(--paper3)]">
       <div className="relative">
-        <button type="button" onClick={onOpen} aria-label={`View ${book.title}`} className="block aspect-[7/10] w-full cursor-pointer overflow-hidden p-0">
+        <button type="button" onClick={onOpen} aria-label={`View ${book.title}`} className="block aspect-[7/8.6] w-full cursor-pointer overflow-hidden p-0 sm:aspect-[7/10]">
           <BookCover book={book} />
         </button>
         <button type="button" onClick={onWish} aria-pressed={wished}
@@ -242,23 +242,23 @@ export function BookCard({ book, wished, onOpen, onAdd, onWish }: {
           </span>
         )}
       </div>
-      <div className="flex min-w-0 flex-1 flex-col px-3 pb-3 pt-2.5">
-        <p className="min-h-[2.9em] break-words font-ui text-[9px] font-semibold uppercase leading-[1.55] tracking-[.14em] text-[var(--brass)]">{book.categoryName}</p>
-        <button type="button" onClick={onOpen} className="mt-1 text-left">
-          <h4 className="font-display line-clamp-2 min-h-[2.3em] break-words text-[17px] font-semibold leading-[1.15] sm:text-[19px]">{book.title}</h4>
+      <div className="flex min-w-0 flex-1 flex-col px-2.5 pb-2.5 pt-2 sm:px-3 sm:pb-3 sm:pt-2.5">
+        <p className="min-h-[2.4em] break-words font-ui text-[8px] font-semibold uppercase leading-[1.45] tracking-[.12em] text-[var(--brass)] sm:min-h-[2.9em] sm:text-[9px] sm:leading-[1.55] sm:tracking-[.14em]">{book.categoryName}</p>
+        <button type="button" onClick={onOpen} className="mt-0.5 text-left sm:mt-1">
+          <h4 className="font-display line-clamp-2 min-h-[2.2em] break-words text-[15px] font-semibold leading-[1.12] sm:min-h-[2.3em] sm:text-[19px] sm:leading-[1.15]">{book.title}</h4>
         </button>
-        {book.author && <p className="mt-0.5 line-clamp-1 break-words text-[12.5px] italic text-[var(--ink2)]">{book.author}</p>}
-        <p className={`label-sm mt-1.5 text-[9px] tracking-[.18em] ${out ? "text-[var(--burg)]" : "text-[var(--brass)]"}`}>{stockLabel(book)}</p>
-        <div className="mt-auto pt-2.5">
-          <p className="flex min-h-[26px] flex-wrap items-baseline gap-x-2">
-            <span className="font-display text-[20px] font-bold leading-none text-[var(--burg)]">{rs(book.price)}</span>
+        {book.author && <p className="mt-0.5 line-clamp-1 break-words text-[11.5px] italic text-[var(--ink2)] sm:text-[12.5px]">{book.author}</p>}
+        <p className={`label-sm mt-1 text-[8.5px] tracking-[.14em] sm:mt-1.5 sm:text-[9px] sm:tracking-[.18em] ${out ? "text-[var(--burg)]" : "text-[var(--brass)]"}`}>{stockLabel(book)}</p>
+        <div className="mt-auto pt-2 sm:pt-2.5">
+          <p className="flex flex-wrap items-baseline gap-x-2 sm:min-h-[26px]">
+            <span className="font-display text-[17px] font-bold leading-none text-[var(--burg)] sm:text-[20px]">{rs(book.price)}</span>
             {book.compareAtPrice != null && book.compareAtPrice > book.price && (
-              <span className="text-xs text-[var(--ink2)] line-through">{rs(book.compareAtPrice)}</span>
+              <span className="text-[11px] text-[var(--ink2)] line-through sm:text-xs">{rs(book.compareAtPrice)}</span>
             )}
           </p>
           <button type="button" disabled={out} onClick={onAdd} aria-label={out ? `${book.title} is out of stock` : `Add ${book.title} to cart`}
-            className="btn solid small mt-2 min-h-[40px] w-full px-2 text-[10px] tracking-[.12em]">
-            <ShoppingBag size={14} /> {out ? "Out of Stock" : "Add to Cart"}
+            className="btn solid small mt-1.5 min-h-[34px] w-full whitespace-nowrap px-1 py-[7px] text-[9.5px] tracking-[.07em] sm:mt-2 sm:min-h-[40px] sm:px-2 sm:py-[9px] sm:text-[10px] sm:tracking-[.12em]">
+            <ShoppingBag size={13} className="shrink-0" /> {out ? "Out of Stock" : "Add to Cart"}
           </button>
         </div>
       </div>
