@@ -136,7 +136,14 @@ export const api = {
   // while no admin exists). Later Admin sign-ins verify the role server-side.
   adminSetup: async (args: { email: string; password: string }) => {
     if (supabase) {
-      const token = await supabaseSignUp(args.email, args.password, { name: "Admin" });
+      let token: string;
+      try {
+        token = await supabaseSignUp(args.email, args.password, { name: "Admin" });
+      } catch {
+        // Email already registered (e.g. as a customer): sign in with the
+        // same password, then claim the first-Admin role.
+        token = await supabaseSignIn(args.email, args.password);
+      }
       const { error } = await supabase.rpc("claim_first_admin");
       if (error) throw new Error(error.message);
       return { token };
