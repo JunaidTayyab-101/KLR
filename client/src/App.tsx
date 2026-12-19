@@ -1151,7 +1151,7 @@ function Home() {
 
       {/* Latest / Featured */}
       {latest.length > 0 && (
-        <section className="mx-auto max-w-[1320px] px-4 py-6 md:px-8 md:py-10" aria-label="Latest books">
+        <section className="mx-auto max-w-[1320px] px-4 py-6 md:px-8 md:py-10" aria-label="Latest books" data-motion="collection">
           <SectionHead no="03" kicker="Just Published" side="Latest Legal Publications"
             title={<>Latest <em className="italic text-[var(--burg)]">books</em></>} />
           <BookGrid books={latest} />

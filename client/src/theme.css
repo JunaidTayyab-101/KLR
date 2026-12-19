@@ -212,3 +212,46 @@ input, select, textarea { font-size: 16px; }
   .store-book-card:hover { border-color: var(--rule2); box-shadow: 0 8px 22px rgb(28 16 14 / .08); }
   .store-book-cover button:first-child:hover img { transform: scale(1.035); }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .publisher-hero-visual {
+    animation: klr-photo-in 480ms cubic-bezier(.2, .65, .3, 1) both;
+  }
+
+  .publisher-hero-actions .btn svg,
+  .publication-index-link svg,
+  .publisher-hero-actions .btn,
+  .store-book-card .card-add-btn {
+    transition: transform 160ms ease-out, background-color 180ms ease-out, color 180ms ease-out;
+  }
+
+  .publisher-hero-actions .btn:active,
+  .store-book-card .card-add-btn:not(:disabled):active {
+    transform: translateY(1px);
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 25%) {
+    [data-motion="collection"] .store-section-heading {
+      animation: klr-heading-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .publisher-hero-actions .btn:hover svg,
+  .publication-index-link:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes klr-photo-in {
+  from { opacity: .82; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes klr-heading-in {
+  from { opacity: .78; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
