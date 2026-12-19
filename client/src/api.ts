@@ -3,6 +3,7 @@
 // unchanged. Auth: Supabase Auth when VITE_SUPABASE_* is set (persistent
 // session, auto-refresh); otherwise the backend's demo-mode auth.
 import { API_URL, supabase } from "./supabase";
+import { withPublisherCopy } from "./publisher";
 
 export interface Settings {
   storeName: string; announcement: string; heroHeading: string; heroText: string;
@@ -98,7 +99,7 @@ async function supabaseSignIn(email: string, password: string) {
 }
 
 export const api = {
-  getStore: (_args: Record<string, never>) => req<StoreData>("/api/store"),
+  getStore: (_args: Record<string, never>) => req<StoreData>("/api/store").then(withPublisherCopy),
 
   register: async (args: { name: string; email: string; phone: string; password: string }) => {
     const token = supabase
@@ -162,7 +163,7 @@ export const api = {
     if (supabase) { await supabase.auth.signOut(); return { ok: true }; }
     return req<{ ok: boolean }>("/api/admin/logout", { method: "POST", token: args.token });
   },
-  adminData: (args: { token: string }) => req<AdminData>("/api/admin/data", { token: args.token }),
+  adminData: (args: { token: string }) => req<AdminData>("/api/admin/data", { token: args.token }).then(withPublisherCopy),
   adminSaveBook: (args: {
     token: string; id: number | null; title: string; author: string; categoryId: number;
     price: number; compareAtPrice: number | null; stock: number; unlimited: boolean;

@@ -157,7 +157,7 @@ export function App() {
       <div className="grid min-h-[70vh] place-items-center px-6 text-center">
         <div>
           <div className="flex justify-center"><Seal size={170} /></div>
-          <p className="font-display mt-6 text-[28px] italic text-[var(--ink2)]">Opening KLR Law Publishers…</p>
+          <p className="font-display mt-6 text-[28px] italic text-[var(--ink2)]">Opening KLR Law Publications…</p>
         </div>
       </div>
     );
@@ -444,9 +444,9 @@ function Header() {
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--brass2)] font-display text-[16px] font-bold text-[var(--burg)] md:h-12 md:w-12">KLR</span>
                   <span className="hidden min-w-0 leading-tight sm:block">
                     <span className="font-display block whitespace-nowrap text-[20px] font-bold leading-tight tracking-[.03em] md:text-[24px]">
-                      <span className="text-[var(--burg)]">KLR</span> LAW PUBLISHERS
+                      <span className="text-[var(--burg)]">KLR</span> LAW PUBLICATIONS
                     </span>
-                    <span className="label-sm block text-[var(--brass)]">Est. 1982 · KLR Publication</span>
+                    <span className="label-sm block text-[var(--brass)]">Est. 1982 · Key Law Reports</span>
                   </span>
                 </>
               )}
@@ -667,7 +667,7 @@ function Footer() {
     <footer className="store-footer border-t-[3px] border-double border-[var(--rule2)] pb-safe">
       <div className="mx-auto grid max-w-[1320px] gap-8 px-4 py-12 md:grid-cols-3 md:px-8">
         <div>
-          <p className="font-display text-[30px] font-semibold"><span className="text-[var(--burg)]">KLR</span> Law Publishers</p>
+          <p className="font-display text-[30px] font-semibold"><span className="text-[var(--burg)]">KLR</span> Law Publications</p>
           <p className="label-sm mt-2 leading-[2.2] text-[var(--ink2)]">{s.footerText}</p>
         </div>
         <nav aria-label="Footer" className="flex flex-col items-start gap-1">
@@ -918,7 +918,7 @@ function Home() {
       <section className="publisher-hero" aria-labelledby="publisher-headline">
         <div className="publisher-hero-inner">
           <div className="publisher-hero-copy">
-            <h1 id="publisher-headline" className="font-display"><AccentHeading text={s.heroHeading} accent="published with authority." /></h1>
+            <h1 id="publisher-headline" className="font-display"><AccentHeading text={s.heroHeading} accent="legal knowledge accessible." /></h1>
             <p>{s.heroText}</p>
             <div className="publisher-hero-actions">
               <button type="button" className="btn solid" onClick={() => shop.go("catalogue")}>
@@ -929,7 +929,7 @@ function Home() {
           </div>
           <figure className="publisher-hero-visual">
             <img src={s.heroImageUrl ?? libraryImg}
-              alt={s.heroImageUrl ? "KLR Law Publishers collection" : "Leather-bound law volumes on wooden library shelves"}
+              alt={s.heroImageUrl ? "KLR Law Publications collection" : "Leather-bound law volumes on wooden library shelves"}
               fetchPriority="high" />
           </figure>
         </div>
@@ -940,7 +940,7 @@ function Home() {
         <dl className="mx-auto grid max-w-[1320px] grid-cols-2 gap-px bg-[var(--rule)] lg:grid-cols-4">
           {[
             ["Established", "1982"],
-            ["Imprint", "KLR Publication"],
+            ["Imprint", "Key Law Reports"],
             ["Field", "Civil & Criminal Law"],
             ["Production", "In-House Printing"],
           ].map(([dt, dd]) => (
@@ -1000,7 +1000,7 @@ function Home() {
       </section>
 
       {/* Heritage */}
-      <section aria-label="About KLR Law Publishers" className="border-y border-[var(--rule)] bg-[var(--paper2)]">
+      <section aria-label="About KLR Law Publications" className="border-y border-[var(--rule)] bg-[var(--paper2)]">
         <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-4 py-14 md:px-8 md:py-24 lg:grid-cols-[.9fr_1.1fr] lg:gap-24">
           <div className="flex flex-col items-center gap-6 text-center">
             <Seal size={300} />
@@ -1008,12 +1008,12 @@ function Home() {
           </div>
           <div>
             <p className="label text-[var(--burg)]">About KLR</p>
-            <h3 className="font-display mt-4 text-[38px] font-medium leading-[1.1] md:text-[58px]"><AccentHeading text={s.heritageHeading} accent="the written law." /></h3>
+            <h3 className="font-display mt-4 text-[38px] font-medium leading-[1.1] md:text-[58px]"><AccentHeading text={s.heritageHeading} accent="since 1982." /></h3>
             <p className="dropcap mt-6 max-w-[62ch] leading-[1.85] text-[var(--ink2)]">{s.heritageText}</p>
             <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-[var(--ink2)]">
-              KLR Law Publications (Key Law Reports) serves Pakistan’s advocates, judges, law students,
-              researchers and judicial exam candidates. Its publications cover civil, criminal,
-              constitutional, company, tax, Shariat, labour, service and revenue law.
+              Our publications cover civil, criminal, constitutional, company, tax, Shariat, labour,
+              service, revenue and administrative law. We’re working to make judgments and legal
+              references easier to find through digital research tools.
             </p>
             <details className="mt-6 border-y border-[var(--rule2)]">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3 font-ui text-sm font-semibold text-[var(--burg)]">
@@ -1124,7 +1124,7 @@ function Home() {
           </div>
           <figcaption className="flex justify-between gap-4 pt-4">
             <span className="label-sm text-[var(--ink2)]"><strong className="text-[var(--burg)]">Plate IV</strong> — Law Reports &amp; Journals</span>
-            <span className="label-sm text-[var(--ink2)]">KLR Publication</span>
+            <span className="label-sm text-[var(--ink2)]">Key Law Reports</span>
           </figcaption>
         </figure>
       </section>
@@ -1139,7 +1139,7 @@ function Home() {
             </h3>
             <div className="mt-8 border-t pt-6" style={{ borderColor: "#7a4a3a" }}>
               <p className="font-display text-[36px] font-semibold text-[#fbf4e2]">{s.storeName}</p>
-              <p className="label-sm mt-1" style={{ color: "#cdb287" }}>KLR Publication · Established 1982</p>
+              <p className="label-sm mt-1" style={{ color: "#cdb287" }}>Key Law Reports · Established 1982</p>
               {hasContact ? (
                 <div className="mt-6 space-y-3 text-[15px]">
                   {s.contactPhone && <p className="flex items-center gap-3"><Phone size={16} style={{ color: "#d9b96a" }} /><a className="underline-offset-4 hover:underline" href={`tel:${s.contactPhone.replace(/\s/g, "")}`}>{s.contactPhone}</a></p>}
@@ -1218,7 +1218,7 @@ function BookDetail() {
             <div className="aspect-[3/4] w-full overflow-hidden"><BookCover book={book} large /></div>
           </div>
           <figcaption className="hidden justify-between gap-3 pt-2 sm:flex">
-            <span className="label-sm text-[var(--ink2)]"><strong className="text-[var(--burg)]">KLR Publication</strong></span>
+            <span className="label-sm text-[var(--ink2)]"><strong className="text-[var(--burg)]">Key Law Reports</strong></span>
             <span className="label-sm text-[var(--ink2)]">Est. 1982</span>
           </figcaption>
         </figure>
@@ -1281,12 +1281,12 @@ function BookDetail() {
           <h3 className="label text-[var(--brass)]">About this book</h3>
           {book.description
             ? <p className="mt-2.5 max-w-[62ch] text-[15px] leading-[1.7] text-[var(--ink2)]">{book.description}</p>
-            : <p className="mt-2.5 text-[15px] italic text-[var(--ink2)]">Published by KLR Law Publishers, {book.categoryName}.</p>}
+            : <p className="mt-2.5 text-[15px] italic text-[var(--ink2)]">Published by KLR Law Publications, {book.categoryName}.</p>}
         </div>
         <dl>
           {[
             ["Category", book.categoryName],
-            ["Publisher", "KLR Law Publishers"],
+            ["Publisher", "KLR Law Publications"],
             ["Payment", "Cash on Delivery"],
             ["Availability", stockLabel(book)],
           ].map(([dt, dd]) => (
@@ -1425,7 +1425,7 @@ function AuthPage() {
     onSuccess: (res) => {
       shop.onAuth(res.token);
       setError("");
-      shop.notify(mode === "create" ? "Your account is created. Welcome to KLR Law Publishers." : `Welcome back, ${res.customer.name}.`);
+      shop.notify(mode === "create" ? "Your account is created. Welcome to KLR Law Publications." : `Welcome back, ${res.customer.name}.`);
       if (shop.buyNow || shop.cart.length > 0) shop.go("checkout");
       else { shop.setAccountTab("account"); shop.go("account"); }
     },
@@ -1433,7 +1433,7 @@ function AuthPage() {
   });
   return (
     <main className="mx-auto w-full max-w-[560px] px-4 py-12 md:py-16">
-      <p className="label text-center text-[var(--brass)]">KLR Law Publishers · Est. 1982</p>
+      <p className="label text-center text-[var(--brass)]">KLR Law Publications · Est. 1982</p>
       <h2 className="font-display mt-3 text-center text-[42px] font-semibold leading-tight">
         {mode === "create" ? "Create an Account" : "Sign In"}
       </h2>
@@ -1473,7 +1473,7 @@ function AuthPage() {
           {mutation.isPending ? "Please wait…" : mode === "create" ? "Create an Account" : "Sign In"}
         </button>
         <p className="mt-4 text-center text-sm text-[var(--ink2)]">
-          {mode === "create" ? "Already have an account? " : "New to KLR Law Publishers? "}
+          {mode === "create" ? "Already have an account? " : "New to KLR Law Publications? "}
           <button type="button" className="min-h-[40px] font-ui font-bold text-[var(--burg)] underline underline-offset-4"
             onClick={() => { setMode(mode === "create" ? "signin" : "create"); setError(""); }}>
             {mode === "create" ? "Sign In" : "Create an Account"}

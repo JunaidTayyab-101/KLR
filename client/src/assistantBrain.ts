@@ -36,8 +36,8 @@ export function detectLang(text: string): Lang {
 
 const T = {
   greeting: {
-    en: "Assalam-o-Alaikum! I am the KLR Law Publishers assistant. Ask me about our books, categories, prices, delivery, Cash on Delivery, or your order — I can also suggest books for you.",
-    roman: "Assalam-o-Alaikum! Main KLR Law Publishers ki assistant hoon. Books, categories, prices, delivery, Cash on Delivery ya apne order ke baare mein poochein — main aap ke liye books bhi suggest kar sakti hoon.",
+    en: "Assalam-o-Alaikum! I am the KLR Law Publications assistant. Ask me about our books, categories, prices, delivery, Cash on Delivery, or your order — I can also suggest books for you.",
+    roman: "Assalam-o-Alaikum! Main KLR Law Publications ki assistant hoon. Books, categories, prices, delivery, Cash on Delivery ya apne order ke baare mein poochein — main aap ke liye books bhi suggest kar sakti hoon.",
     ur: "السلام علیکم! میں کے ایل آر لاء پبلشرز کی اسسٹنٹ ہوں۔ کتابوں، کیٹیگریز، قیمتوں، ڈیلیوری، کیش آن ڈیلیوری یا اپنے آرڈر کے بارے میں پوچھیں — میں آپ کے لیے کتابیں بھی تجویز کر سکتی ہوں۔",
   },
   categories: {
@@ -290,4 +290,4 @@ export const QUICK_PROMPTS = [
   "Track my order",
 ];
 export const GREETING_EN =
-  "Assalam-o-Alaikum! I am the KLR Law Publishers assistant. Ask me about our books, categories, prices, delivery, Cash on Delivery, or your order — in English, Roman Urdu, or Urdu. I can also suggest books for you.";
+  "Assalam-o-Alaikum! I am the KLR Law Publications assistant. Ask me about our books, categories, prices, delivery, Cash on Delivery, or your order — in English, Roman Urdu, or Urdu. I can also suggest books for you.";

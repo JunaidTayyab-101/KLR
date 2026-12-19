@@ -164,7 +164,7 @@ export function AdminPanel({ setupNeeded, notify, onExit, refreshStore, theme, t
     return (
       <main className="mx-auto w-full max-w-[560px] px-5 py-14">
         <div className="flex justify-end"><ThemeToggle theme={theme} toggleTheme={toggleTheme} withLabel /></div>
-        <p className="label text-center text-[var(--brass)]">KLR Law Publishers</p>
+        <p className="label text-center text-[var(--brass)]">KLR Law Publications</p>
         <h2 className="font-display mt-3 text-center text-[42px] font-semibold leading-tight">Admin Panel</h2>
         <div className="sec-rule mx-auto mt-6 max-w-[220px]" />
         <form className="mt-8 border border-[var(--rule2)] bg-[var(--paper3)] p-6 md:p-8"
@@ -203,7 +203,7 @@ export function AdminPanel({ setupNeeded, notify, onExit, refreshStore, theme, t
     <div className="mx-auto grid w-full max-w-[1320px] gap-0 px-0 md:grid-cols-[240px_1fr] md:px-6 md:py-8">
       <aside className="border-b border-[var(--rule)] bg-[var(--paper2)] px-4 py-4 md:border md:border-[var(--rule)] md:px-0 md:py-6">
         <div className="px-2 md:px-6">
-          <p className="label-sm text-[var(--brass)]">KLR Law Publishers</p>
+          <p className="label-sm text-[var(--brass)]">KLR Law Publications</p>
           <h2 className="font-display text-[30px] font-semibold leading-tight">Admin Panel</h2>
         </div>
         <nav aria-label="Admin" className="mt-4 flex flex-wrap gap-1 md:flex-col md:gap-0">

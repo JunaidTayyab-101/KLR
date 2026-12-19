@@ -166,13 +166,13 @@ export function errMsg(e: unknown): string {
 
 export function Seal({ size = 260 }: { size?: number }) {
   return (
-    <svg className="klr-seal" viewBox="0 0 300 300" role="img" aria-label="KLR Law Publishers seal, established 1982" style={{ width: size, maxWidth: "72vw", height: "auto" }}>
+    <svg className="klr-seal" viewBox="0 0 300 300" role="img" aria-label="KLR Law Publications seal, established 1982" style={{ width: size, maxWidth: "72vw", height: "auto" }}>
       <defs><path id="klr-circ" d="M150,150 m-118,0 a118,118 0 1,1 236,0 a118,118 0 1,1 -236,0" /></defs>
       <circle cx="150" cy="150" r="146" fill="none" stroke="#8a6a24" strokeWidth="1.5" />
       <circle cx="150" cy="150" r="138" fill="none" stroke="#5e1f26" strokeWidth="1" />
       <circle cx="150" cy="150" r="92" fill="none" stroke="#8a6a24" strokeWidth="1" />
       <text fontFamily="Libre Franklin, sans-serif" fontSize="15" fontWeight="600" letterSpacing="4.2" fill="#5e1f26">
-        <textPath href="#klr-circ">KLR LAW PUBLISHERS · ESTABLISHED 1982 · CIVIL &amp; CRIMINAL LAW ·</textPath>
+        <textPath href="#klr-circ">KLR LAW PUBLICATIONS · ESTABLISHED 1982 · CIVIL &amp; CRIMINAL LAW ·</textPath>
       </text>
       <text x="150" y="138" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontSize="62" fontWeight="700" fill="#5e1f26" letterSpacing="4">KLR</text>
       <line x1="102" y1="158" x2="198" y2="158" stroke="#b08d3e" strokeWidth="1.5" />
@@ -198,7 +198,7 @@ export function BookCover({ book, large = false, compact = false }: { book: Book
   }
   return (
     <div className={`flex h-full w-full flex-col items-center justify-between bg-[var(--burg2)] text-center ${large ? "px-5 py-6" : "px-3 py-4"}`} aria-label={`Cover plate for ${book.title}`}>
-      <span className="label-sm" style={{ color: "#d9b96a" }}>KLR Publication</span>
+      <span className="label-sm" style={{ color: "#d9b96a" }}>Key Law Reports</span>
       <div>
         <span aria-hidden="true" style={{ color: "#b08d3e" }}>◆</span>
         <p className="font-display font-semibold leading-tight" style={{ color: "#fbf4e2", fontSize: large ? 34 : 19 }}>{book.title}</p>
@@ -287,7 +287,7 @@ export function EmptyCatalogue() {
       <div className="flex justify-center"><Seal size={150} /></div>
       <h4 className="font-display mt-6 text-[32px] font-semibold leading-tight">The catalogue is being prepared</h4>
       <p className="mx-auto mt-3 max-w-[52ch] text-[15px] leading-relaxed text-[var(--ink2)]">
-        Books from KLR Law Publishers will appear here as soon as they are added — civil and criminal law publications, law reports and journals, and judicial examination preparation.
+        Books from KLR Law Publications will appear here as soon as they are added — civil and criminal law publications, law reports and journals, and judicial examination preparation.
       </p>
     </div>
   );
