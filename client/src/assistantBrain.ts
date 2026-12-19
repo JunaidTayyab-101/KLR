@@ -136,8 +136,8 @@ const T = {
     },
   },
   about: {
-    en: (s: Settings, cats: number, books: number) => `${s.storeName} — Civil & Criminal Law Publications since 1982. We publish law books, textbooks, eBooks, bare acts, law reports & journals, and judicial examination preparation material, printed in-house. Right now the store has ${books} books in ${cats} categories.`,
-    roman: (s: Settings, cats: number, books: number) => `${s.storeName} — 1982 se Civil & Criminal Law Publications. Hum law books, textbooks, eBooks, bare acts, law reports & journals aur judicial examination ki tayyari ki books publish karte hain, printing bhi apni hai. Is waqt store mein ${cats} categories mein ${books} books hain.`,
+    en: (s: Settings, cats: number, books: number) => `KLR Law Publications (Key Law Reports) has been serving Pakistan's legal community since 1982 — over four decades of legal publishing. We publish law reports, 10 law journals (including Key Law Reports, PLR, PSC and SLR), professional law books and judicial examination preparation material. Right now the store has ${books} books in ${cats} categories. Full history, journals, mission and vision are on the About Us page (footer / menu).`,
+    roman: (s: Settings, cats: number, books: number) => `KLR Law Publications (Key Law Reports) 1982 se Pakistan ki legal community ki khidmat kar raha hai — chaar dahaiyon se zyada ka tajurba. Hum law reports, 10 law journals (Key Law Reports, PLR, PSC, SLR waghera), professional law books aur judicial examination ki tayyari ki books publish karte hain. Is waqt store mein ${cats} categories mein ${books} books hain. Poori history, journals, mission aur vision About Us page par hai (footer / menu mein).`,
     ur: (s: Settings, cats: number, books: number) => `${s.storeName} — 1982 سے سول و کریمنل لاء پبلیکیشنز۔ ہم قانون کی کتابیں، نصابی کتابیں، ای بکس، بیئر ایکٹس، لاء رپورٹس و جرنلز اور عدالتی امتحان کی تیاری کی کتابیں شائع کرتے ہیں۔ اس وقت اسٹور میں ${cats} کیٹیگریز میں ${books} کتابیں ہیں۔`,
   },
   cart: {

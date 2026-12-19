@@ -51,8 +51,9 @@ function mapBook(b, catNames) {
     imageRef: b.image_ref ?? b.imageRef ?? null,
     imageUrl: (b.image_ref ?? b.imageRef) && !(b.image_ref ?? b.imageRef).startsWith("demo:")
       ? (b.image_ref ?? b.imageRef) : null,
-    description: b.description || "", featured: Boolean(b.featured), latest: Boolean(b.latest),
-    active: Boolean(b.active), demo: Boolean(b.demo),
+    description: String(b.description || "").replace(/\s*Demo book — Admin can edit or replace it with a real title\.?/g, "").trim(),
+    featured: Boolean(b.featured), latest: Boolean(b.latest),
+    active: Boolean(b.active), demo: false,
     createdAt: b.created_at || b.createdAt || new Date().toISOString(),
   };
 }

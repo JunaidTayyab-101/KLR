@@ -74,7 +74,7 @@
    "cover": "demo:civil-procedure",
    "featured": 1,
    "latest": 0,
-   "description": "Principles and practice of civil procedure, prepared for legal professionals and students of the law. Demo book — Admin can edit or replace it with a real title."
+   "description": "Principles and practice of civil procedure, prepared for legal professionals and students of the law."
   },
   {
    "title": "Criminal Law — Commentary & Case Notes",
@@ -85,7 +85,7 @@
    "cover": "demo:criminal-law",
    "featured": 0,
    "latest": 0,
-   "description": "Commentary and case notes on criminal law from the KLR collection. Demo book — Admin can edit or replace it with a real title."
+   "description": "Commentary and case notes on criminal law from the KLR collection."
   },
   {
    "title": "Latest Legal Publications — Annual Digest 2026",
@@ -96,7 +96,7 @@
    "cover": "demo:annual-digest",
    "featured": 1,
    "latest": 1,
-   "description": "The newest titles from KLR Law Publishers gathered in one annual digest. Demo book — Admin can edit or replace it with a real title."
+   "description": "The newest titles from KLR Law Publishers gathered in one annual digest."
   },
   {
    "title": "New Amendments & Legal Updates",
@@ -107,7 +107,7 @@
    "cover": "demo:legal-updates",
    "featured": 0,
    "latest": 1,
-   "description": "Current amendments and legal updates for practice and study. Demo book — Admin can edit or replace it with a real title."
+   "description": "Current amendments and legal updates for practice and study."
   },
   {
    "title": "Law Reports & Journals — Bound Volume I",
@@ -118,7 +118,7 @@
    "cover": "demo:reports-volume-1",
    "featured": 1,
    "latest": 0,
-   "description": "Law reports and journals published by KLR Publication for chambers, courts and libraries. Demo book — Admin can edit or replace it with a real title."
+   "description": "Law reports and journals published by KLR Publication for chambers, courts and libraries."
   },
   {
    "title": "Law Reports & Journals — Bound Volume II",
@@ -129,7 +129,7 @@
    "cover": "demo:reports-volume-2",
    "featured": 0,
    "latest": 0,
-   "description": "The second bound volume of law reports and journals. Demo book — Admin can edit or replace it with a real title."
+   "description": "The second bound volume of law reports and journals."
   },
   {
    "title": "Judicial Examination Preparation — Complete Guide",
@@ -140,7 +140,7 @@
    "cover": "demo:judicial-guide",
    "featured": 0,
    "latest": 1,
-   "description": "Preparation material for judicial examinations, drawn from the house's civil and criminal law publications. Demo book — Admin can edit or replace it with a real title."
+   "description": "Preparation material for judicial examinations, drawn from the house's civil and criminal law publications."
   },
   {
    "title": "Judicial Examination — Solved Papers & Notes",
@@ -151,7 +151,7 @@
    "cover": "demo:judicial-papers",
    "featured": 0,
    "latest": 0,
-   "description": "Solved papers and notes for judicial examination candidates. Demo book — Admin can edit or replace it with a real title."
+   "description": "Solved papers and notes for judicial examination candidates."
   },
   {
    "title": "The Extensive Collection of Law Books — Catalogue Edition",
@@ -162,7 +162,7 @@
    "cover": "demo:extensive-collection",
    "featured": 0,
    "latest": 0,
-   "description": "An extensive collection of law books gathered under one publishing house since 1982. Demo book — Admin can edit or replace it with a real title."
+   "description": "An extensive collection of law books gathered under one publishing house since 1982."
   },
   {
    "title": "Classics of Civil & Criminal Law",
@@ -173,7 +173,7 @@
    "cover": "demo:classics",
    "featured": 1,
    "latest": 0,
-   "description": "Classic civil and criminal law titles from the KLR collection. Demo book — Admin can edit or replace it with a real title."
+   "description": "Classic civil and criminal law titles from the KLR collection."
   },
   {
    "title": "Comprehensive Legal Resources — Reference Manual",
@@ -184,7 +184,7 @@
    "cover": "demo:legal-resources",
    "featured": 0,
    "latest": 0,
-   "description": "Comprehensive legal resources: publications, reports, journals and examination preparation in one reference. Demo book — Admin can edit or replace it with a real title."
+   "description": "Comprehensive legal resources: publications, reports, journals and examination preparation in one reference."
   },
   {
    "title": "Legal Research & Drafting Handbook",
@@ -195,7 +195,7 @@
    "cover": "demo:research-drafting",
    "featured": 0,
    "latest": 1,
-   "description": "A practical handbook of legal research and drafting. Demo book — Admin can edit or replace it with a real title."
+   "description": "A practical handbook of legal research and drafting."
   },
   {
    "title": "Evidence Law — Principles & Commentary",
@@ -206,7 +206,7 @@
    "cover": "demo:evidence-law",
    "featured": 0,
    "latest": 0,
-   "description": "Principles of evidence law with commentary for practice and study. Demo book — Admin can edit or replace it with a real title."
+   "description": "Principles of evidence law with commentary for practice and study."
   },
   {
    "title": "Contract Law — Practice & Precedents",
@@ -217,7 +217,7 @@
    "cover": "demo:contract-law",
    "featured": 1,
    "latest": 0,
-   "description": "Contract law practice and precedents from the KLR collection. Demo book — Admin can edit or replace it with a real title."
+   "description": "Contract law practice and precedents from the KLR collection."
   },
   {
    "title": "Penal Code — Annotated Commentary",
@@ -228,7 +228,7 @@
    "cover": "demo:penal-code",
    "featured": 0,
    "latest": 0,
-   "description": "Annotated commentary on the penal code for legal professionals. Demo book — Admin can edit or replace it with a real title."
+   "description": "Annotated commentary on the penal code for legal professionals."
   },
   {
    "title": "Latest Judgments & Legal Commentary",
@@ -239,7 +239,7 @@
    "cover": "demo:latest-judgments",
    "featured": 0,
    "latest": 1,
-   "description": "The latest judgments with legal commentary from KLR Law Publishers. Demo book — Admin can edit or replace it with a real title."
+   "description": "The latest judgments with legal commentary from KLR Law Publishers."
   },
   {
    "title": "Recent Amendments — Practice Update",
@@ -250,7 +250,7 @@
    "cover": "demo:recent-amendments",
    "featured": 0,
    "latest": 1,
-   "description": "A practice update on recent amendments to civil and criminal law. Demo book — Admin can edit or replace it with a real title."
+   "description": "A practice update on recent amendments to civil and criminal law."
   },
   {
    "title": "New Legal Publications — Monthly Review",
@@ -261,7 +261,7 @@
    "cover": "demo:monthly-review",
    "featured": 0,
    "latest": 0,
-   "description": "A monthly review of new legal publications from the house. Demo book — Admin can edit or replace it with a real title."
+   "description": "A monthly review of new legal publications from the house."
   },
   {
    "title": "Law Reports & Journals — Bound Volume III",
@@ -272,7 +272,7 @@
    "cover": "demo:reports-volume-3",
    "featured": 1,
    "latest": 0,
-   "description": "The third bound volume of law reports and journals. Demo book — Admin can edit or replace it with a real title."
+   "description": "The third bound volume of law reports and journals."
   },
   {
    "title": "Journals of Law — Annual Compilation",
@@ -283,7 +283,7 @@
    "cover": "demo:journals-compilation",
    "featured": 0,
    "latest": 0,
-   "description": "An annual compilation of law journals for chambers and libraries. Demo book — Admin can edit or replace it with a real title."
+   "description": "An annual compilation of law journals for chambers and libraries."
   },
   {
    "title": "Court Reports — Selected Judgments",
@@ -294,7 +294,7 @@
    "cover": "demo:court-reports",
    "featured": 0,
    "latest": 0,
-   "description": "Selected judgments gathered in court reports by KLR Publication. Demo book — Admin can edit or replace it with a real title."
+   "description": "Selected judgments gathered in court reports by KLR Publication."
   },
   {
    "title": "Judicial Examination — English & Essay Guide",
@@ -305,7 +305,7 @@
    "cover": "demo:judicial-english",
    "featured": 0,
    "latest": 0,
-   "description": "English and essay preparation for judicial examination candidates. Demo book — Admin can edit or replace it with a real title."
+   "description": "English and essay preparation for judicial examination candidates."
   },
   {
    "title": "Judicial Examination — Law Subjects Handbook",
@@ -316,7 +316,7 @@
    "cover": "demo:judicial-subjects",
    "featured": 1,
    "latest": 0,
-   "description": "A handbook of law subjects for judicial examination preparation. Demo book — Admin can edit or replace it with a real title."
+   "description": "A handbook of law subjects for judicial examination preparation."
   },
   {
    "title": "Judicial Examination — Interview & Viva Preparation",
@@ -327,7 +327,7 @@
    "cover": "demo:judicial-interview",
    "featured": 0,
    "latest": 1,
-   "description": "Interview and viva preparation for judicial examination candidates. Demo book — Admin can edit or replace it with a real title."
+   "description": "Interview and viva preparation for judicial examination candidates."
   },
   {
    "title": "Foundations of Civil Law",
@@ -338,7 +338,7 @@
    "cover": "demo:foundations-civil",
    "featured": 0,
    "latest": 0,
-   "description": "Foundations of civil law from the extensive KLR collection. Demo book — Admin can edit or replace it with a real title."
+   "description": "Foundations of civil law from the extensive KLR collection."
   },
   {
    "title": "Principles of Criminal Justice",
@@ -349,7 +349,7 @@
    "cover": "demo:criminal-justice",
    "featured": 1,
    "latest": 0,
-   "description": "Principles of criminal justice, published for legal professionals. Demo book — Admin can edit or replace it with a real title."
+   "description": "Principles of criminal justice, published for legal professionals."
   },
   {
    "title": "The Law Library — Reference Collection",
@@ -360,7 +360,7 @@
    "cover": "demo:law-library",
    "featured": 0,
    "latest": 0,
-   "description": "A reference collection for the law library, gathered since 1982. Demo book — Admin can edit or replace it with a real title."
+   "description": "A reference collection for the law library, gathered since 1982."
   },
   {
    "title": "Legal Drafting — Forms & Precedents",
@@ -371,7 +371,7 @@
    "cover": "demo:legal-drafting-forms",
    "featured": 0,
    "latest": 0,
-   "description": "Legal drafting forms and precedents for everyday practice. Demo book — Admin can edit or replace it with a real title."
+   "description": "Legal drafting forms and precedents for everyday practice."
   },
   {
    "title": "Advocacy & Court Practice Handbook",
@@ -382,7 +382,7 @@
    "cover": "demo:advocacy-handbook",
    "featured": 0,
    "latest": 0,
-   "description": "A handbook of advocacy and court practice. Demo book — Admin can edit or replace it with a real title."
+   "description": "A handbook of advocacy and court practice."
   },
   {
    "title": "Legal Dictionary & Reference Guide",
@@ -393,7 +393,7 @@
    "cover": "demo:legal-dictionary",
    "featured": 0,
    "latest": 1,
-   "description": "A legal dictionary and reference guide for chambers and study. Demo book — Admin can edit or replace it with a real title."
+   "description": "A legal dictionary and reference guide for chambers and study."
   },
   {
    "title": "Civil Law Textbook — Student Edition",
@@ -404,7 +404,7 @@
    "cover": "demo:textbook-civil-law",
    "featured": 1,
    "latest": 0,
-   "description": "A student textbook of civil law covering principles, procedure and practice. Demo book — Admin can edit or replace it with a real title."
+   "description": "A student textbook of civil law covering principles, procedure and practice."
   },
   {
    "title": "Criminal Law Textbook — Student Edition",
@@ -415,7 +415,7 @@
    "cover": "demo:textbook-criminal-law",
    "featured": 0,
    "latest": 0,
-   "description": "A student textbook of criminal law with commentary and case notes. Demo book — Admin can edit or replace it with a real title."
+   "description": "A student textbook of criminal law with commentary and case notes."
   },
   {
    "title": "Constitutional Law Textbook",
@@ -426,7 +426,7 @@
    "cover": "demo:textbook-constitutional-law",
    "featured": 0,
    "latest": 1,
-   "description": "Constitutional law explained for students, with principles and leading concepts. Demo book — Admin can edit or replace it with a real title."
+   "description": "Constitutional law explained for students, with principles and leading concepts."
   },
   {
    "title": "Jurisprudence Textbook — Concepts & Theory",
@@ -437,7 +437,7 @@
    "cover": "demo:textbook-jurisprudence",
    "featured": 0,
    "latest": 0,
-   "description": "Concepts and theory of jurisprudence for law students. Demo book — Admin can edit or replace it with a real title."
+   "description": "Concepts and theory of jurisprudence for law students."
   },
   {
    "title": "Legal Studies Textbook — Foundations",
@@ -448,7 +448,7 @@
    "cover": "demo:textbook-legal-studies",
    "featured": 0,
    "latest": 0,
-   "description": "Foundations of legal studies for beginning students of the law. Demo book — Admin can edit or replace it with a real title."
+   "description": "Foundations of legal studies for beginning students of the law."
   },
   {
    "title": "Civil Procedure — Digital eBook Edition",
@@ -459,7 +459,7 @@
    "cover": "demo:ebook-civil-procedure",
    "featured": 0,
    "latest": 1,
-   "description": "The digital eBook edition of civil procedure principles and practice. Demo book — Admin can edit or replace it with a real title."
+   "description": "The digital eBook edition of civil procedure principles and practice."
   },
   {
    "title": "Criminal Law — Digital eBook Edition",
@@ -470,7 +470,7 @@
    "cover": "demo:ebook-criminal-law",
    "featured": 1,
    "latest": 0,
-   "description": "The digital eBook edition of criminal law commentary and case notes. Demo book — Admin can edit or replace it with a real title."
+   "description": "The digital eBook edition of criminal law commentary and case notes."
   },
   {
    "title": "Legal Updates — Digital eBook Edition",
@@ -481,7 +481,7 @@
    "cover": "demo:ebook-legal-updates",
    "featured": 0,
    "latest": 1,
-   "description": "Current amendments and legal updates in a digital eBook edition. Demo book — Admin can edit or replace it with a real title."
+   "description": "Current amendments and legal updates in a digital eBook edition."
   },
   {
    "title": "Judicial Examination Preparation — eBook Edition",
@@ -492,7 +492,7 @@
    "cover": "demo:ebook-judicial-preparation",
    "featured": 0,
    "latest": 0,
-   "description": "Judicial examination preparation material in a digital eBook edition. Demo book — Admin can edit or replace it with a real title."
+   "description": "Judicial examination preparation material in a digital eBook edition."
   },
   {
    "title": "Law Reports Collection — eBook Edition",
@@ -503,7 +503,7 @@
    "cover": "demo:ebook-law-reports",
    "featured": 0,
    "latest": 0,
-   "description": "A collection of law reports in a digital eBook edition. Demo book — Admin can edit or replace it with a real title."
+   "description": "A collection of law reports in a digital eBook edition."
   },
   {
    "title": "Penal Code — Bare Act",
@@ -514,7 +514,7 @@
    "cover": "demo:bare-act-penal-code",
    "featured": 1,
    "latest": 0,
-   "description": "The bare act edition of the penal code, printed for chambers and study. Demo book — Admin can edit or replace it with a real title."
+   "description": "The bare act edition of the penal code, printed for chambers and study."
   },
   {
    "title": "Code of Civil Procedure — Bare Act",
@@ -525,7 +525,7 @@
    "cover": "demo:bare-act-civil-procedure-code",
    "featured": 0,
    "latest": 0,
-   "description": "The bare act edition of the code of civil procedure. Demo book — Admin can edit or replace it with a real title."
+   "description": "The bare act edition of the code of civil procedure."
   },
   {
    "title": "Evidence Act — Bare Act",
@@ -536,7 +536,7 @@
    "cover": "demo:bare-act-evidence",
    "featured": 0,
    "latest": 1,
-   "description": "The bare act edition of the evidence act for practice and study. Demo book — Admin can edit or replace it with a real title."
+   "description": "The bare act edition of the evidence act for practice and study."
   },
   {
    "title": "Constitution — Bare Act Edition",
@@ -547,7 +547,7 @@
    "cover": "demo:bare-act-constitution",
    "featured": 0,
    "latest": 0,
-   "description": "The bare act edition of the constitution. Demo book — Admin can edit or replace it with a real title."
+   "description": "The bare act edition of the constitution."
   },
   {
    "title": "Contract Act — Bare Act",
@@ -558,7 +558,7 @@
    "cover": "demo:bare-act-contract",
    "featured": 0,
    "latest": 0,
-   "description": "The bare act edition of the contract act. Demo book — Admin can edit or replace it with a real title."
+   "description": "The bare act edition of the contract act."
   },
   {
    "title": "Legal Dictionary — Reference Edition",
@@ -569,7 +569,7 @@
    "cover": "demo:reference-legal-dictionary",
    "featured": 1,
    "latest": 0,
-   "description": "A legal dictionary reference edition for chambers, courts and libraries. Demo book — Admin can edit or replace it with a real title."
+   "description": "A legal dictionary reference edition for chambers, courts and libraries."
   },
   {
    "title": "Encyclopedia of Law — Reference Volume",
@@ -580,7 +580,7 @@
    "cover": "demo:reference-encyclopedia-of-law",
    "featured": 0,
    "latest": 0,
-   "description": "An encyclopedia of law reference volume for the law library. Demo book — Admin can edit or replace it with a real title."
+   "description": "An encyclopedia of law reference volume for the law library."
   },
   {
    "title": "Legal Maxims & Phrases — Reference Book",
@@ -591,7 +591,7 @@
    "cover": "demo:reference-legal-maxims",
    "featured": 0,
    "latest": 1,
-   "description": "Legal maxims and phrases gathered as a reference book. Demo book — Admin can edit or replace it with a real title."
+   "description": "Legal maxims and phrases gathered as a reference book."
   },
   {
    "title": "Citation & Legal Writing Reference",
@@ -602,7 +602,7 @@
    "cover": "demo:reference-citation-writing",
    "featured": 0,
    "latest": 0,
-   "description": "A citation and legal writing reference for students and practitioners. Demo book — Admin can edit or replace it with a real title."
+   "description": "A citation and legal writing reference for students and practitioners."
   },
   {
    "title": "Law Library Reference — Index & Guide",
@@ -613,7 +613,7 @@
    "cover": "demo:reference-law-library-index",
    "featured": 0,
    "latest": 0,
-   "description": "An index and guide reference for the law library. Demo book — Admin can edit or replace it with a real title."
+   "description": "An index and guide reference for the law library."
   }
  ]
 }

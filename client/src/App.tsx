@@ -19,7 +19,7 @@ import pressImg from "./assets/press.jpg";
 import lawReportsImg from "./assets/law-reports.jpg";
 
 
-type View = "home" | "catalogue" | "book" | "cart" | "wishlist" | "checkout" | "auth" | "account" | "confirmation" | "admin";
+type View = "home" | "about" | "catalogue" | "book" | "cart" | "wishlist" | "checkout" | "auth" | "account" | "confirmation" | "admin";
 type AccountTab = "account" | "orders" | "history" | "returns" | "wishlist" | "cart";
 
 interface ShopCtx {
@@ -106,6 +106,14 @@ export function App() {
     enabled: !!customerToken && !!customer,
   });
 
+  // Admin-uploaded logo also becomes the browser-tab favicon.
+  const logoUrl = storeQuery.data?.settings.logoUrl ?? null;
+  useEffect(() => {
+    if (!logoUrl) return;
+    let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (!link) { link = document.createElement("link"); link.rel = "icon"; document.head.appendChild(link); }
+    link.href = logoUrl;
+  }, [logoUrl]);
   useEffect(() => { localStorage.setItem("klr-cart", JSON.stringify(cart)); }, [cart]);
   useEffect(() => { localStorage.setItem("klr-wishlist", JSON.stringify(wishlist)); }, [wishlist]);
   useEffect(() => { window.scrollTo({ top: 0 }); }, [view, selectedBookId, accountTab]);
@@ -238,6 +246,7 @@ export function App() {
           <>
             <Header />
             {view === "home" && <Home />}
+            {view === "about" && <AboutPage />}
             {view === "catalogue" && <CataloguePage />}
             {view === "book" && <BookDetail />}
             {view === "cart" && <CartPage />}
@@ -454,6 +463,7 @@ function Header() {
           <div className="hidden shrink-0 items-center xl:flex">
             {navLink("Home", () => shop.go("home"), shop.view === "home")}
             {navLink("Catalogue", () => shop.go("catalogue"), shop.view === "catalogue")}
+            {navLink("About Us", () => shop.go("about"), shop.view === "about")}
             {navLink("My Orders", () => goAccount("orders"))}
           </div>
           <div className="hidden max-w-[440px] flex-1 md:flex">{searchBox("search-desktop")}</div>
@@ -588,7 +598,9 @@ function Header() {
           <aside aria-label="Menu" className="absolute inset-y-0 left-0 flex w-[86vw] max-w-[340px] flex-col overflow-y-auto bg-[var(--paper)] shadow-2xl pt-safe">
             <div className="flex items-center justify-between gap-3 border-b border-[var(--rule)] px-4 py-3">
               <span className="flex min-w-0 items-center gap-2.5">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--brass2)] font-display text-[14px] font-bold text-[var(--burg)]">KLR</span>
+                {s.logoUrl
+                  ? <img src={s.logoUrl} alt={s.storeName} className="h-10 w-auto max-w-[130px] object-contain" />
+                  : <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--brass2)] font-display text-[14px] font-bold text-[var(--burg)]">KLR</span>}
                 <span className="min-w-0 leading-tight">
                   <span className="font-display block text-[17px] font-bold leading-[1.1]"><span className="text-[var(--burg)]">KLR</span> LAW<br />PUBLISHERS</span>
                   <span className="label-sm block text-[var(--brass)]">Est. 1982</span>
@@ -619,6 +631,7 @@ function Header() {
             <nav aria-label="Mobile menu" className="px-3 py-3">
               {drawerLink("Home", () => { setDrawerOpen(false); shop.go("home"); })}
               {drawerLink("Catalogue", () => { setDrawerOpen(false); shop.go("catalogue"); })}
+              {drawerLink("About Us", () => { setDrawerOpen(false); shop.go("about"); })}
               <p className="label-sm px-2 pb-1 pt-3 text-[var(--brass)]">Shop by Category</p>
               {drawerLink("All Books", () => goCategory(0))}
               {navCategories.map((c) => (
@@ -667,7 +680,9 @@ function Footer() {
     <footer className="store-footer border-t-[3px] border-double border-[var(--rule2)] pb-safe">
       <div className="mx-auto grid max-w-[1320px] gap-8 px-4 py-12 md:grid-cols-3 md:px-8">
         <div>
-          <p className="font-display text-[30px] font-semibold"><span className="text-[var(--burg)]">KLR</span> Law Publications</p>
+          {s.logoUrl
+            ? <img src={s.logoUrl} alt={s.storeName} className="h-14 w-auto max-w-[200px] object-contain" />
+            : <p className="font-display text-[30px] font-semibold"><span className="text-[var(--burg)]">KLR</span> Law Publications</p>}
           <p className="label-sm mt-2 leading-[2.2] text-[var(--ink2)]">{s.footerText}</p>
         </div>
         <nav aria-label="Footer" className="flex flex-col items-start gap-1">
@@ -675,6 +690,7 @@ function Footer() {
           {[
             ["Home", () => shop.go("home")],
             ["Catalogue", () => shop.go("catalogue")],
+            ["About Us", () => shop.go("about")],
             ["Wishlist", () => shop.go("wishlist")],
             ["Cart", () => shop.go("cart")],
             ["Admin Panel", () => shop.go("admin")],
@@ -700,6 +716,187 @@ function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+/* About Us — real business information supplied by the owner
+   (KLR_about_us.docx): history since 1982, journals, mission/vision.
+   No personal phone number and no real person's name anywhere. */
+function AboutPage() {
+  const shop = useShop();
+  const s = shop.data.settings;
+  const areas = ["Civil and Criminal Law", "Constitutional Law", "Corporate and Company Law",
+    "Taxation Law", "Shariat Law", "Labour and Service Laws", "Revenue and Administrative Law"];
+  const journals = ["Key Law Reports (KLR)", "West Civil Law Reports (CLR)",
+    "Pakistan Current Criminal Rulings (PCr.R)", "Peshawar Law Reports (PLR)",
+    "Pakistan Supreme Court Cases (PSC)", "Pakistan Supreme Court Cases (Criminal)",
+    "Pakistan Company & Tax Law Reports (PCTLR)", "Shariat Law Reports (SLR)",
+    "Law Notes (LN)", "Sindh Law Journal (SLJ)"];
+  const serve = ["Advocates and legal practitioners", "Judges and judicial officers",
+    "Law students", "Judicial examination candidates", "Legal researchers and academics",
+    "Law libraries and educational institutions"];
+  const why = ["Over four decades of publishing experience.",
+    "A wide range of legal journals and law reports.",
+    "Coverage of major areas of Pakistani law.",
+    "Reliable case reporting and legal references.",
+    "Professional law books and examination guides.",
+    "Modern online legal research facilities."];
+  const list = (items: string[]) => (
+    <ul className="mt-5 space-y-2.5">
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3 leading-[1.7] text-[var(--ink2)]">
+          <span aria-hidden="true" className="mt-[10px] h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--brass2)]" />
+          <span className="min-w-0">{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+  const para = "mt-5 max-w-[68ch] leading-[1.85] text-[var(--ink2)]";
+  return (
+    <main className="mx-auto max-w-[1320px] px-4 pb-16 pt-8 md:px-8 md:pb-24 md:pt-12">
+      <SectionHead no="—" kicker="About Us" side="Since 1982"
+        title={<>KLR Law <em className="italic text-[var(--burg)]">Publications</em></>} />
+      <p className="font-display mt-2 text-[24px] font-semibold italic leading-snug text-[var(--burg)] md:text-[30px]">
+        Making Legal Knowledge Accessible Since 1982
+      </p>
+      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
+        <div>
+          <p className={para + " dropcap mt-0"}>
+            KLR Law Publications (Key Law Reports) has been serving Pakistan&rsquo;s legal
+            community since 1982. Our goal is simple: to make reliable legal information,
+            case laws, and research materials easily accessible to everyone in the legal profession.
+          </p>
+          <p className={para}>
+            Over the years, we have built a strong reputation in legal publishing by focusing
+            on accuracy, quality, and the changing needs of the legal community.
+          </p>
+          <dl className="mt-8 grid grid-cols-2 gap-px border border-[var(--rule)] bg-[var(--rule)]">
+            {[["Established", "1982"], ["Experience", "Over Four Decades"],
+              ["Journals", "10 Law Journals"], ["Field", "Pakistani Law"]].map(([dt, dd]) => (
+              <div key={dt} className="bg-[var(--paper2)] px-4 py-4">
+                <dt className="label-sm text-[var(--brass)]">{dt}</dt>
+                <dd className="font-display mt-1 text-[19px] font-semibold leading-tight">{dd}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <figure>
+          <div className="plate-frame">
+            <img src={s.heroImageUrl ?? libraryImg} alt="Shelves of leather-bound law volumes"
+              className="h-[240px] w-full object-cover sm:h-[320px] lg:h-[400px]" />
+          </div>
+          <figcaption className="flex justify-between gap-4 pt-2.5">
+            <span className="label-sm text-[var(--ink2)]"><strong className="text-[var(--burg)]">Plate</strong> — The Collection</span>
+            <span className="label-sm text-[var(--ink2)]">Est. 1982</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section className="mt-14 md:mt-20">
+        <SectionHead no="01" kicker="What We Do" side="Publications"
+          title={<>What we <em className="italic text-[var(--burg)]">publish</em></>} />
+        <p className={para}>
+          We publish legal reports, journals, professional law books, and examination
+          preparation materials to support advocates, judges, law students, researchers,
+          and aspiring judicial officers. Our publications cover various areas of Pakistani law, including:
+        </p>
+        {list(areas)}
+        <p className={para}>
+          We also provide study materials for candidates preparing for Civil Judge,
+          Judicial Magistrate, and other judicial examinations.
+        </p>
+      </section>
+
+      <section className="mt-14 md:mt-20">
+        <SectionHead no="02" kicker="Our Law Journals" side="Law Reports"
+          title={<>Our law <em className="italic text-[var(--burg)]">journals</em></>} />
+        <ol className="border-t-2 border-[var(--ink)]">
+          {journals.map((j, i) => (
+            <li key={j} className="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-3 border-b border-[var(--rule)] px-2 py-4 md:grid-cols-[72px_minmax(0,1fr)] md:px-4">
+              <span className="font-display text-[24px] font-semibold leading-none text-[var(--brass)]">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="font-display min-w-0 break-words text-[21px] font-semibold leading-[1.15] md:text-[26px]">{j}</span>
+            </li>
+          ))}
+        </ol>
+        <p className={para}>
+          Each Law Journal is designed to make legal research easier and help readers stay
+          updated with important judicial decisions.
+        </p>
+      </section>
+
+      <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-2 lg:gap-14">
+        <section>
+          <SectionHead no="03" kicker="Our Commitment" side="Accuracy"
+            title={<>Our <em className="italic text-[var(--burg)]">commitment</em></>} />
+          <p className={para}>
+            We understand how important accurate legal information is. That&rsquo;s why we focus
+            on reliable case reporting, proper citations, clear case summaries, and quality
+            legal publications.
+          </p>
+          <p className={para}>
+            Our aim is to provide legal professionals with resources they can trust in their
+            daily practice, research, and studies.
+          </p>
+          <h3 className="font-display mt-10 text-[26px] font-semibold">Moving Towards Digital Legal Research</h3>
+          <p className={para}>
+            As technology continues to change the legal profession, we are also moving towards
+            modern digital solutions. Our online research facilities aim to make legal
+            information easier to access, helping users find relevant judgments and legal
+            references without relying only on printed books.
+          </p>
+        </section>
+        <section>
+          <SectionHead no="04" kicker="Who We Serve" side="Readers"
+            title={<>Who we <em className="italic text-[var(--burg)]">serve</em></>} />
+          <p className={para}>Our resources are designed for:</p>
+          {list(serve)}
+          <h3 className="font-display mt-10 text-[26px] font-semibold">Why Choose KLR Law Publications?</h3>
+          {list(why)}
+        </section>
+      </div>
+
+      <div className="mt-14 grid gap-px border border-[var(--rule)] bg-[var(--rule)] md:mt-20 md:grid-cols-2">
+        <section className="bg-[var(--paper2)] px-6 py-8 md:px-10">
+          <p className="label text-[var(--brass)]">Our Mission</p>
+          <p className="font-display mt-4 text-[24px] font-medium leading-[1.35] md:text-[28px]">
+            To make legal knowledge accessible, support quality legal research, and contribute
+            to the professional growth of Pakistan&rsquo;s legal community.
+          </p>
+        </section>
+        <section className="bg-[var(--paper2)] px-6 py-8 md:px-10">
+          <p className="label text-[var(--brass)]">Our Vision</p>
+          <p className="font-display mt-4 text-[24px] font-medium leading-[1.35] md:text-[28px]">
+            To become a trusted and modern legal publishing and research platform in Pakistan,
+            combining years of publishing experience with accessible digital solutions.
+          </p>
+        </section>
+      </div>
+
+      <section className="mt-14 text-center md:mt-20">
+        <p className="label text-[var(--burg)]">Looking Ahead</p>
+        <p className="mx-auto mt-5 max-w-[68ch] leading-[1.85] text-[var(--ink2)]">
+          Since 1982, our focus has remained on serving the legal community with quality
+          publications and reliable legal information. We will continue to improve our
+          resources, embrace new technology, and make legal research more accessible for everyone.
+        </p>
+        <p className="font-display mx-auto mt-8 max-w-[40ch] text-[28px] font-semibold leading-[1.25] md:text-[36px]">
+          KLR Law Publications — Your Trusted Partner in
+          <em className="italic text-[var(--burg)]"> Legal Knowledge and Research.</em>
+        </p>
+        <p className="mx-auto mt-5 max-w-[62ch] leading-[1.85] text-[var(--ink2)]">
+          Explore our publications and legal research resources. Whether you are an advocate,
+          judge, student, or researcher, we are here to support your legal journey.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <button type="button" className="btn solid" onClick={() => shop.go("catalogue")}>
+            Browse the Catalogue <ArrowRight size={15} />
+          </button>
+          <button type="button" className="btn" onClick={() => shop.go("home")}>Back to Home</button>
+        </div>
+      </section>
+    </main>
   );
 }
 

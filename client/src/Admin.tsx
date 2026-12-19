@@ -376,11 +376,11 @@ function BooksAdmin({ data, token, notify, refreshAll }: { data: AdminData; toke
               value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
           {error && <p role="alert" className="mt-4 border border-[var(--burg)] bg-[var(--error-bg)] px-4 py-3 text-sm text-[var(--burg)]">{error}</p>}
-          {data.books.some((b) => b.demo) && (
-            <p className="mt-5 border border-[var(--brass2)] bg-[var(--paper2)] px-4 py-3 text-sm leading-relaxed">
-              <strong className="font-ui">Demo data:</strong> books tagged <span className="label-sm bg-[var(--brass2)] px-2 py-0.5 text-[#2a1d18]">Demo</span> are sample books so the store does not look empty. Edit them into real books, or delete them and add your own — the store updates immediately.
-            </p>
-          )}
+          <p className="mt-5 border border-[var(--brass2)] bg-[var(--paper2)] px-4 py-3 text-sm leading-relaxed">
+            <strong className="font-ui">KLR Law Publications — since 1982:</strong> law reports, 10 law journals
+            (Key Law Reports, CLR, PCr.R, PLR, PSC, PCTLR, SLR, Law Notes, SLJ), professional law books and
+            judicial examination preparation. Edit any book&rsquo;s title, price, stock or cover here — the store updates immediately.
+          </p>
           {data.books.length === 0 ? (
             <div className="mt-8 border border-[var(--rule2)] bg-[var(--paper3)] px-6 py-12 text-center">
               <h4 className="font-display text-[30px] font-semibold">No books yet</h4>
@@ -397,7 +397,6 @@ function BooksAdmin({ data, token, notify, refreshAll }: { data: AdminData; toke
                   <div className="min-w-[200px] flex-1">
                     <p className="font-display text-[22px] font-semibold leading-tight">
                       {b.title}
-                      {b.demo && <span className="label-sm ml-3 inline-block bg-[var(--brass2)] px-2.5 py-1 align-middle text-[#2a1d18]">Demo</span>}
                     </p>
                     <p className="text-sm text-[var(--ink2)]">
                       {b.author && `${b.author} · `}{b.categoryName} · {rs(b.price)}
@@ -836,7 +835,7 @@ function ContentAdmin({ data, token, notify, refreshAll }: { data: AdminData; to
           {text("storeName", "Store Name")}
           {text("announcement", "Announcement Bar Text")}
         </div>
-        <ImageField label="Logo Image (optional — replaces the KLR mark in the header)" valueRef={form.logoRef}
+        <ImageField label="Logo Image (optional — jo logo chahen lagaen; header, footer, mobile menu aur browser-tab favicon mein yahi logo lagega)" valueRef={form.logoRef}
           previewUrl={form.logoUrl} token={token} notify={notify}
           onChange={(ref, url) => setForm({ ...form, logoRef: ref, logoUrl: url })} />
         <h4 className="font-display mt-10 text-[26px] font-semibold">Hero Section</h4>
