@@ -130,3 +130,5 @@ Supabase mode uploads go to the `book-images` Storage bucket from the client)
 Demo-mode auth only: `POST /api/auth/register|login|logout`,
 `POST /api/admin/setup|login|logout|change-password`
 (Supabase mode uses Supabase Auth directly from the client.)
+
+Live: https://klr-three.vercel.app (API: https://klr-server.vercel.app)
