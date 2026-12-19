@@ -257,7 +257,7 @@ export function BookCard({ book, wished, onOpen, onAdd, onWish }: {
             )}
           </p>
           <button type="button" disabled={out} onClick={onAdd} aria-label={out ? `${book.title} is out of stock` : `Add ${book.title} to cart`}
-            className="btn solid small mt-1.5 min-h-[34px] w-full whitespace-nowrap px-1 py-[7px] text-[9.5px] tracking-[.07em] sm:mt-2 sm:min-h-[40px] sm:px-2 sm:py-[9px] sm:text-[10px] sm:tracking-[.12em]">
+            className="btn solid card-add-btn mt-1.5 w-full sm:mt-2">
             <ShoppingBag size={13} className="shrink-0" /> {out ? "Out of Stock" : "Add to Cart"}
           </button>
         </div>
