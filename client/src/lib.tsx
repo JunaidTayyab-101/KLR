@@ -226,14 +226,14 @@ export function BookCard({ book, wished, onOpen, onAdd, onWish }: {
 }) {
   const out = !book.unlimited && book.stock <= 0;
   return (
-    <article className="group flex h-full flex-col border border-[var(--rule)] bg-[var(--paper3)]">
-      <div className="relative">
+    <article className="store-book-card group flex h-full flex-col border border-[var(--rule)] bg-[var(--paper3)]">
+      <div className="store-book-cover relative">
         <button type="button" onClick={onOpen} aria-label={`View ${book.title}`} className="block aspect-[7/8.6] w-full cursor-pointer overflow-hidden p-0 sm:aspect-[7/10]">
           <BookCover book={book} />
         </button>
         <button type="button" onClick={onWish} aria-pressed={wished}
           aria-label={wished ? `Remove ${book.title} from wishlist` : `Add ${book.title} to wishlist`}
-          className="absolute right-1.5 top-1.5 grid h-10 w-10 place-items-center border border-[var(--rule2)] bg-[var(--paper3)] text-[var(--burg)]">
+          className="store-book-wish absolute right-1.5 top-1.5 grid h-10 w-10 place-items-center border border-[var(--rule2)] bg-[var(--paper3)] text-[var(--burg)]">
           <Heart size={16} fill={wished ? "#5e1f26" : "none"} />
         </button>
         {(book.latest || book.featured) && (
@@ -242,7 +242,7 @@ export function BookCard({ book, wished, onOpen, onAdd, onWish }: {
           </span>
         )}
       </div>
-      <div className="flex min-w-0 flex-1 flex-col px-2.5 pb-2.5 pt-2 sm:px-3 sm:pb-3 sm:pt-2.5">
+      <div className="store-book-meta flex min-w-0 flex-1 flex-col px-2.5 pb-2.5 pt-2 sm:px-3 sm:pb-3 sm:pt-2.5">
         <p className="min-h-[2.4em] break-words font-ui text-[8px] font-semibold uppercase leading-[1.45] tracking-[.12em] text-[var(--brass)] sm:min-h-[2.9em] sm:text-[9px] sm:leading-[1.55] sm:tracking-[.14em]">{book.categoryName}</p>
         <button type="button" onClick={onOpen} className="mt-0.5 text-left sm:mt-1">
           <h4 className="font-display line-clamp-2 min-h-[2.2em] break-words text-[15px] font-semibold leading-[1.12] sm:min-h-[2.3em] sm:text-[19px] sm:leading-[1.15]">{book.title}</h4>
@@ -266,18 +266,17 @@ export function BookCard({ book, wished, onOpen, onAdd, onWish }: {
   );
 }
 
-export function SectionHead({ no, kicker, title, side }: { no: string; kicker: string; title: React.ReactNode; side?: string }) {
+export function SectionHead({ kicker, title, side }: { no: string; kicker: string; title: React.ReactNode; side?: string }) {
   return (
     <>
-      <div className="mb-8 grid grid-cols-[auto_minmax(0,1fr)] items-end gap-4 sm:gap-5 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-8">
-        <span className="outline-no text-[40px] sm:text-[46px] md:text-[64px]" aria-hidden="true">{no}</span>
+      <div className="store-section-heading mb-5 flex items-end justify-between gap-4">
         <div className="min-w-0">
           <p className="label break-words text-[var(--brass)]">{kicker}</p>
           <h3 className="font-display break-words text-[31px] font-medium leading-[1.1] sm:text-[34px] md:text-[52px]">{title}</h3>
         </div>
         {side && <p className="label-sm hidden pb-2 text-right leading-[2.1] text-[var(--ink2)] md:block">{side}</p>}
       </div>
-      <div className="sec-rule mb-10" />
+      <div className="sec-rule mb-7" />
     </>
   );
 }

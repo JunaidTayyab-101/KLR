@@ -422,7 +422,7 @@ function Header() {
   );
 
   return (
-    <header className="relative z-[60] bg-[var(--paper)] pt-safe md:sticky md:top-0">
+    <header className="store-header relative z-[60] bg-[var(--paper)] pt-safe md:sticky md:top-0">
       {s.announcement && (
         <div className="border-b border-[var(--rule)] bg-[var(--strip-bg)] px-4 py-2 text-center">
           <p className="label-sm break-words leading-[1.8] text-[var(--strip-fg)]">{s.announcement}</p>
@@ -486,7 +486,7 @@ function Header() {
           Tablet/laptop: all categories wrap cleanly; wide desktop:
           one spread row. */}
       <nav aria-label="Book categories"
-        className="border-b border-[var(--rule)] bg-[var(--paper2)]">
+        className="store-category-bar border-b border-[var(--rule)] bg-[var(--paper2)]">
         <div className="mx-auto max-w-[1320px] md:px-4">
           {/* Mobile line: 3 categories + More (4 + More from 380px) */}
           <ul className="flex items-stretch justify-between px-0.5 md:hidden">
@@ -664,7 +664,7 @@ function Footer() {
   const s = shop.data.settings;
   const hasContact = !!(s.contactPhone || s.contactEmail || s.contactAddress);
   return (
-    <footer className="border-t-[3px] border-double border-[var(--rule2)] pb-safe">
+    <footer className="store-footer border-t-[3px] border-double border-[var(--rule2)] pb-safe">
       <div className="mx-auto grid max-w-[1320px] gap-8 px-4 py-12 md:grid-cols-3 md:px-8">
         <div>
           <p className="font-display text-[30px] font-semibold"><span className="text-[var(--burg)]">KLR</span> Law Publishers</p>
@@ -915,46 +915,23 @@ function Home() {
   const hasContact = !!(s.contactPhone || s.contactEmail || s.contactAddress);
   return (
     <main>
-      {/* Masthead — tight against the navbar, no empty bands around the name */}
-      <div className="border-b border-[var(--rule)]">
-        <div className="mx-auto max-w-[1320px] px-4 pb-2.5 pt-3 text-center md:px-8 md:pb-3 md:pt-4">
-          <h1 className="font-display whitespace-nowrap text-[clamp(20px,6.8vw,58px)] font-semibold leading-[1.02] tracking-[.02em]">
-            <span className="text-[var(--burg)]">KLR</span> LAW PUBLISHERS
-          </h1>
-          <p className="label-sm mt-1.5 leading-[1.7] text-[var(--ink2)]">
-            <span className="md:hidden">Est. 1982 · Civil &amp; Criminal Law</span>
-            <span className="hidden md:inline">KLR Publication · Established 1982 · Civil &amp; Criminal Law Publications</span>
-          </p>
-        </div>
-      </div>
-
-      {/* Hero — headline and image start immediately under the masthead */}
-      <section className="mx-auto grid max-w-[1320px] items-start gap-6 px-4 pb-8 pt-5 md:px-8 md:pb-10 md:pt-7 lg:grid-cols-[1.05fr_.95fr] lg:gap-x-14 lg:gap-y-0">
-        <div className="lg:col-start-1 lg:row-start-1">
-          <div className="mb-3 flex items-center gap-4">
-            <span className="label text-[var(--burg)]">No. 01 — The Publisher</span>
-            <span className="h-px flex-1 bg-[var(--rule)]" aria-hidden="true" />
+      <section className="publisher-hero" aria-labelledby="publisher-headline">
+        <div className="publisher-hero-inner">
+          <div className="publisher-hero-copy">
+            <h1 id="publisher-headline" className="font-display"><AccentHeading text={s.heroHeading} accent="published with authority." /></h1>
+            <p>{s.heroText}</p>
+            <div className="publisher-hero-actions">
+              <button type="button" className="btn solid" onClick={() => shop.go("catalogue")}>
+                Browse the Catalogue <ArrowRight size={17} aria-hidden="true" />
+              </button>
+              <a href="#categories" className="btn">Shop by Category</a>
+            </div>
           </div>
-          <h2 className="font-display break-words text-[36px] font-medium leading-[1.04] sm:text-[44px] md:text-[68px]"><AccentHeading text={s.heroHeading} accent="published with authority." /></h2>
-        </div>
-        <figure className="mx-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0">
-          <div className="plate-frame">
-            <img src={s.heroImageUrl ?? libraryImg} alt="Towering wooden shelves of leather-bound law volumes in a grand library"
-              className="h-[240px] w-full object-cover sm:h-[320px] lg:h-[460px]" />
-          </div>
-          <figcaption className="flex justify-between gap-4 pt-2.5">
-            <span className="label-sm text-[var(--ink2)]"><strong className="text-[var(--burg)]">Plate I</strong> — The Collection</span>
-            <span className="label-sm text-[var(--ink2)]">Est. 1982</span>
-          </figcaption>
-        </figure>
-        <div className="lg:col-start-1 lg:row-start-2">
-          <p className="dropcap max-w-[54ch] text-[16px] leading-[1.7] text-[var(--ink2)] lg:mt-4">{s.heroText}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <button type="button" className="btn solid" onClick={() => shop.go("catalogue")}>
-              Browse the Catalogue <ArrowRight size={15} />
-            </button>
-            <a href="#categories" className="btn">Shop by Category</a>
-          </div>
+          <figure className="publisher-hero-visual">
+            <img src={s.heroImageUrl ?? libraryImg}
+              alt={s.heroImageUrl ? "KLR Law Publishers collection" : "Leather-bound law volumes on wooden library shelves"}
+              fetchPriority="high" />
+          </figure>
         </div>
       </section>
 
@@ -975,35 +952,6 @@ function Home() {
         </dl>
       </div>
 
-      {/* Shop by category — numbered catalogue index */}
-      <section id="categories" className="mx-auto max-w-[1320px] px-4 pb-12 pt-10 md:px-8 md:pb-20 md:pt-14">
-        <SectionHead no="02" kicker="Shop by Category" side="Publication Areas"
-          title={<>Publication <em className="italic text-[var(--burg)]">areas</em></>} />
-        <ol className="border-t-2 border-[var(--ink)]">
-          {shop.data.categories.map((c, i) => (
-            <li key={c.id} className="border-b border-[var(--rule)]">
-              <button type="button"
-                aria-label={`${c.name} category`}
-                className="grid w-full grid-cols-[46px_minmax(0,1fr)_40px] items-center gap-3 px-2 py-4 text-left hover:bg-[var(--paper3)] md:grid-cols-[64px_minmax(0,1fr)_auto_44px] md:gap-6 md:px-4 md:py-[18px]"
-                onClick={() => goToCategory(c.id)}>
-                <span className="font-display text-[25px] font-semibold leading-none text-[var(--brass)]">
-                  {String(i + 1).padStart(2, "0")}
-                  <span className="label-sm mt-1 block text-[var(--ink2)]" style={{ fontSize: 9 }}>Entry</span>
-                </span>
-                <span className="min-w-0">
-                  <span className="font-display block break-words text-[22px] font-semibold leading-[1.15] md:text-[28px]">{c.name}</span>
-                  {c.description && <span className="mt-1 block max-w-[62ch] text-sm leading-relaxed text-[var(--ink2)]">{c.description}</span>}
-                </span>
-                <span className="label-sm hidden text-[var(--burg)] md:block">Browse</span>
-                <span aria-hidden="true" className="grid h-10 w-10 place-items-center border border-[var(--rule2)] text-[var(--burg)]">
-                  <ArrowRight size={19} />
-                </span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </section>
-
       {/* Latest / Featured */}
       {latest.length > 0 && (
         <section className="mx-auto max-w-[1320px] px-4 py-6 md:px-8 md:py-10" aria-label="Latest books">
@@ -1020,6 +968,30 @@ function Home() {
         </section>
       )}
 
+      {/* Shop by category — catalogue index */}
+      <section id="categories" className="mx-auto max-w-[1320px] px-4 pb-12 pt-10 md:px-8 md:pb-20 md:pt-14">
+        <SectionHead no="02" kicker="Shop by Category" side="Publication Areas"
+          title={<>Publication <em className="italic text-[var(--burg)]">areas</em></>} />
+        <ul className="publication-index">
+          {shop.data.categories.map((c) => (
+            <li key={c.id} className="publication-index-item">
+              <button type="button"
+                aria-label={`${c.name} category`}
+                className="publication-index-link"
+                onClick={() => goToCategory(c.id)}>
+                <span className="min-w-0">
+                  <span className="font-display block break-words text-[22px] font-semibold leading-[1.15] md:text-[28px]">{c.name}</span>
+                  {c.description && <span className="mt-1 block max-w-[62ch] text-sm leading-relaxed text-[var(--ink2)]">{c.description}</span>}
+                </span>
+                <span aria-hidden="true" className="grid h-10 w-10 place-items-center border border-[var(--rule2)] text-[var(--burg)]">
+                  <ArrowRight size={19} />
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* Full catalogue on home */}
       <section className="mx-auto max-w-[1320px] px-4 py-12 md:px-8 md:py-20" aria-label="Full catalogue">
         <SectionHead no="05" kicker="The Catalogue" side="All Books"
@@ -1028,26 +1000,35 @@ function Home() {
       </section>
 
       {/* Heritage */}
-      <section className="border-y border-[var(--rule)] bg-[var(--paper2)]">
+      <section aria-label="About KLR Law Publishers" className="border-y border-[var(--rule)] bg-[var(--paper2)]">
         <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-4 py-14 md:px-8 md:py-24 lg:grid-cols-[.9fr_1.1fr] lg:gap-24">
           <div className="flex flex-col items-center gap-6 text-center">
             <Seal size={300} />
             <p className="font-display text-[22px] italic text-[var(--ink2)]">“Supporting legal professionals<br />since 1982.”</p>
           </div>
           <div>
-            <p className="label text-[var(--burg)]">No. 06 — Heritage</p>
+            <p className="label text-[var(--burg)]">About KLR</p>
             <h3 className="font-display mt-4 text-[38px] font-medium leading-[1.1] md:text-[58px]"><AccentHeading text={s.heritageHeading} accent="the written law." /></h3>
             <p className="dropcap mt-6 max-w-[62ch] leading-[1.85] text-[var(--ink2)]">{s.heritageText}</p>
-            <div className="mt-9 flex flex-wrap items-end justify-between gap-5 border-t border-[var(--rule2)] pt-6">
-              <div>
-                <p className="font-display text-[38px] font-semibold leading-none">Since 1982</p>
-                <p className="label-sm mt-2 text-[var(--brass)]">KLR Law Publishers · KLR Publication</p>
-              </div>
-              <p className="text-right font-display text-[20px] italic text-[var(--ink2)]">
-                <span className="block text-[44px] font-semibold not-italic leading-none text-[var(--burg)]">1982</span>
-                Established
-              </p>
-            </div>
+            <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-[var(--ink2)]">
+              KLR Law Publications (Key Law Reports) serves Pakistan’s advocates, judges, law students,
+              researchers and judicial exam candidates. Its publications cover civil, criminal,
+              constitutional, company, tax, Shariat, labour, service and revenue law.
+            </p>
+            <details className="mt-6 border-y border-[var(--rule2)]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3 font-ui text-sm font-semibold text-[var(--burg)]">
+                Our law journals <ChevronDown size={17} aria-hidden="true" />
+              </summary>
+              <ul className="grid list-disc gap-x-7 gap-y-2 pb-4 pl-5 text-sm leading-relaxed text-[var(--ink2)] sm:grid-cols-2">
+                {[
+                  "Key Law Reports (KLR)", "West Civil Law Reports (CLR)",
+                  "Pakistan Current Criminal Rulings (PCr.R)", "Peshawar Law Reports (PLR)",
+                  "Pakistan Supreme Court Cases (PSC)", "Pakistan Supreme Court Cases (Criminal)",
+                  "Pakistan Company & Tax Law Reports (PCTLR)", "Shariat Law Reports (SLR)",
+                  "Law Notes (LN)", "Sindh Law Journal (SLJ)",
+                ].map((journal) => <li key={journal}>{journal}</li>)}
+              </ul>
+            </details>
           </div>
         </div>
       </section>
