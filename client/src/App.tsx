@@ -1,7 +1,7 @@
 import { createContext, Fragment, useContext, useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-ArrowLeft, ArrowRight, ChevronDown, Heart, Mail, MapPin, Menu, Package, Phone, Search,
+ArrowLeft, ArrowRight, ChevronDown, Heart, Mail, MapPin, Menu, Package, Pause, Phone, Play, Search,
 ShoppingBag, SlidersHorizontal, Trash2, User, X
 } from "lucide-react";
 import { api } from "./api";
@@ -337,6 +337,22 @@ function navLabel(c: Category): string {
   return NAV_LABELS[c.name] ?? c.name;
 }
 
+function AnnouncementBar({ message }: { message: string }) {
+  const [paused, setPaused] = useState(false);
+  return (
+    <div className="announcement-bar" data-paused={paused}>
+      <div className="announcement-window">
+        <p className="announcement-message label-sm">{message}</p>
+      </div>
+      <button type="button" className="announcement-control"
+        aria-label={paused ? "Play announcement animation" : "Pause announcement animation"}
+        onClick={() => setPaused((value) => !value)}>
+        {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+      </button>
+    </div>
+  );
+}
+
 function Header() {
   const shop = useShop();
   const { data, cart, wishlist, customer } = shop;
@@ -432,11 +448,7 @@ function Header() {
 
   return (
     <header className="store-header relative z-[60] bg-[var(--paper)] pt-safe md:sticky md:top-0">
-      {s.announcement && (
-        <div className="border-b border-[var(--rule)] bg-[var(--strip-bg)] px-4 py-2 text-center">
-          <p className="label-sm break-words leading-[1.8] text-[var(--strip-fg)]">{s.announcement}</p>
-        </div>
-      )}
+      {s.announcement && <AnnouncementBar message={s.announcement} />}
       <div className="border-b border-[var(--rule)]">
         <div className="mx-auto flex max-w-[1320px] items-center gap-2 px-3 py-3 md:gap-5 md:px-8">
           <button type="button" aria-label="Open menu" aria-expanded={drawerOpen}
@@ -1158,7 +1170,7 @@ function Home() {
         </section>
       )}
       {featured.length > 0 && (
-        <section className="mx-auto max-w-[1320px] px-4 py-6 md:px-8 md:py-10" aria-label="Featured books">
+        <section className="mx-auto max-w-[1320px] px-4 py-6 md:px-8 md:py-10" aria-label="Featured books" data-motion="collection">
           <SectionHead no="04" kicker="From the Collection" side="Featured Titles"
             title={<>Featured <em className="italic text-[var(--burg)]">books</em></>} />
           <BookGrid books={featured} />
@@ -1169,7 +1181,7 @@ function Home() {
       <section id="categories" className="mx-auto max-w-[1320px] px-4 pb-12 pt-10 md:px-8 md:pb-20 md:pt-14">
         <SectionHead no="02" kicker="Shop by Category" side="Publication Areas"
           title={<>Publication <em className="italic text-[var(--burg)]">areas</em></>} />
-        <ul className="publication-index">
+        <ul className="publication-index" data-motion="categories">
           {shop.data.categories.map((c) => (
             <li key={c.id} className="publication-index-item">
               <button type="button"
