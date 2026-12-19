@@ -381,3 +381,17 @@ create policy book_images_admin_update on storage.objects for update
 drop policy if exists book_images_admin_delete on storage.objects;
 create policy book_images_admin_delete on storage.objects for delete
   using (bucket_id = 'book-images' and public.is_admin());
+
+-- ---------- grants (RLS policies above still apply) ----------
+grant usage on schema public to anon, authenticated;
+grant select on public.categories, public.books, public.settings to anon, authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select on public.orders, public.order_items to authenticated;
+grant select, insert, update on public.return_requests to authenticated;
+grant insert, update, delete on public.categories, public.books, public.settings to authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+grant execute on function public.is_admin(), public.admin_exists(), public.claim_first_admin(),
+  public.place_order(jsonb, text, text, text, text, text, text),
+  public.cancel_order(bigint, text),
+  public.admin_update_order(bigint, text, text, text, text)
+  to anon, authenticated;
