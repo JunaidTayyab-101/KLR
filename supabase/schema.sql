@@ -174,14 +174,18 @@ begin
     raise exception 'Your cart is empty.';
   end if;
 
-  -- Aggregate duplicate lines, lock book rows, validate stock.
+  -- Lock book rows first (FOR UPDATE cannot combine with GROUP BY),
+  -- then aggregate duplicate lines and validate stock.
+  perform b.id from public.books b
+  where b.id in (select (i->>'book_id')::bigint from jsonb_array_elements(p_items) i)
+  order by b.id
+  for update;
   for v_line in
     select b.*, sum((i->>'qty')::int) as want
     from jsonb_array_elements(p_items) i
     join public.books b on b.id = (i->>'book_id')::bigint
     group by b.id
     order by b.id
-    for update of b
   loop
     if not v_line.active then
       raise exception 'One of the books in your cart is no longer available.';
