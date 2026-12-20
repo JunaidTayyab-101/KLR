@@ -257,8 +257,9 @@ input, select, textarea { font-size: 16px; }
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Top announcement bar: laptop only. Hidden entirely on mobile and tablet. */
 .announcement-bar {
-  display: flex;
+  display: none;
   align-items: center;
   min-height: 40px;
   border-bottom: 1px solid var(--rule);
@@ -268,14 +269,16 @@ input, select, textarea { font-size: 16px; }
 .announcement-window { flex: 1; min-width: 0; overflow: hidden; }
 .announcement-message { padding: 8px 12px; text-align: center; line-height: 1.65; overflow-wrap: anywhere; }
 .announcement-control { display: none; }
+@media (min-width: 1024px) { .announcement-bar { display: flex; } }
 
+/* Top announcement animation runs on laptop only (>=1024px). */
 @supports (width: 1cqw) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
     .announcement-window { container-type: inline-size; }
     .announcement-bar[data-paused="false"] .announcement-message {
       width: max-content;
       white-space: nowrap;
-      animation: klr-announcement-right 15s -4s linear infinite;
+      animation: klr-announcement-right 20s -4s linear infinite;
     }
     .announcement-control {
       display: grid;
@@ -289,9 +292,6 @@ input, select, textarea { font-size: 16px; }
   }
 }
 
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .announcement-bar[data-paused="false"] .announcement-message { animation-duration: 20s; }
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .publisher-hero-copy h1 { animation: klr-heading-in 680ms cubic-bezier(.2, .65, .3, 1) both; }
