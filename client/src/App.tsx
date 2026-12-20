@@ -26,6 +26,8 @@ interface ShopCtx {
   data: StoreData;
   view: View;
   go: (v: View) => void;
+  openRegistration: () => void;
+  startCartCheckout: () => void;
   openBook: (id: number) => void;
   selectedBook: Book | null;
   search: string; setSearch: (s: string) => void;
@@ -88,6 +90,7 @@ export function App() {
   }, [theme]);
   const [cart, setCart] = useState<CartItem[]>(() => load("klr-cart", []));
   const [wishlist, setWishlist] = useState<number[]>(() => load("klr-wishlist", []));
+  const [registration, setRegistration] = useState(false);
   const [buyNow, setBuyNow] = useState<CartItem | null>(null);
   const [customerToken, setCustomerToken] = useState(() => localStorage.getItem("klr-customer-token") ?? "");
   const [lastOrder, setLastOrder] = useState<Order | null>(null);
@@ -196,7 +199,9 @@ export function App() {
   }
 
   const ctx: ShopCtx = {
-    data, view, go: setView,
+    data, view, go: (next) => { setRegistration(false); setView(next); },
+    openRegistration: () => { setRegistration(true); setView("auth"); },
+    startCartCheckout: () => { setBuyNow(null); setView("checkout"); },
     openBook: (id) => { setSelectedBookId(id); setView("book"); },
     selectedBook, search, setSearch, categoryId, setCategoryId, sort, setSort,
     availability, setAvailability, maxPrice, setMaxPrice,
@@ -267,7 +272,7 @@ export function App() {
             {view === "cart" && <CartPage />}
             {view === "wishlist" && <WishlistPage />}
             {view === "checkout" && <CheckoutPage />}
-            {view === "auth" && <AuthPage />}
+            {view === "auth" && <AuthPage key={String(registration)} initialMode={registration ? "create" : "signin"} />}
             {view === "account" && <AccountPage />}
             {view === "confirmation" && <ConfirmationPage />}
             <Footer />
@@ -434,8 +439,7 @@ function Header() {
         className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:italic placeholder:text-[var(--placeholder)]"
         onChange={(e) => {
           shop.setSearch(e.target.value);
-          if (inDrawer) setDrawerOpen(false);
-          if (shop.view !== "catalogue") shop.go("catalogue");
+          if (!inDrawer && shop.view !== "catalogue") shop.go("catalogue");
         }} />
     </label>
   );
@@ -632,7 +636,7 @@ function Header() {
                   ? <img src={s.logoUrl} alt={s.storeName} className="h-10 w-auto max-w-[130px] object-contain" />
                   : <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--brass2)] font-display text-[14px] font-bold text-[var(--burg)]">KLR</span>}
                 <span className="min-w-0 leading-tight">
-                  <span className="font-display block text-[17px] font-bold leading-[1.1]"><span className="text-[var(--burg)]">KLR</span> LAW<br />PUBLISHERS</span>
+                  <span className="font-display block text-[17px] font-bold leading-[1.1]"><span className="text-[var(--burg)]">KLR</span> LAW<br />PUBLICATIONS</span>
                   <span className="label-sm block text-[var(--brass)]">Est. 1982</span>
                 </span>
               </span>
@@ -641,7 +645,15 @@ function Header() {
                 <X size={22} />
               </button>
             </div>
-            <div className="px-4 py-4">{searchBox("search-drawer", true)}</div>
+            <form className="mobile-store-search" onSubmit={(event) => {
+              event.preventDefault();
+              setDrawerOpen(false);
+              shop.go("catalogue");
+              document.getElementById("search-mobile")?.focus();
+            }}>
+              {searchBox("search-drawer", true)}
+              <button type="submit" className="btn solid w-full">Search catalogue</button>
+            </form>
             <div className="border-y border-[var(--rule)] bg-[var(--paper2)] px-4 py-3">
               {customer ? (
                 <button type="button" className="flex min-h-[48px] w-full items-center gap-3 text-left" onClick={() => goAccount("account")}>
@@ -654,7 +666,7 @@ function Header() {
               ) : (
                 <div className="flex gap-2">
                   <button type="button" className="btn solid small flex-1" onClick={() => { setDrawerOpen(false); shop.go("auth"); }}>Sign In</button>
-                  <button type="button" className="btn small flex-1" onClick={() => { setDrawerOpen(false); shop.go("auth"); }}>Create an Account</button>
+                  <button type="button" className="btn small flex-1" onClick={() => { setDrawerOpen(false); shop.openRegistration(); }}>Create an Account</button>
                 </div>
               )}
             </div>
@@ -1613,7 +1625,7 @@ function CartPage() {
               );
             })}
           </ul>
-          <aside className="border border-[var(--rule2)] bg-[var(--paper3)] p-5" aria-label="Order summary">
+          <aside className="store-order-summary border border-[var(--rule2)] bg-[var(--paper3)] p-5" aria-label="Order summary">
             <h4 className="font-display text-[24px] font-semibold">Order Summary</h4>
             <dl className="mt-4 space-y-2.5 text-[15px]">
               <div className="flex justify-between"><dt>Subtotal</dt><dd className="font-ui font-semibold">{rs(subtotal)}</dd></div>
@@ -1622,7 +1634,7 @@ function CartPage() {
                 <dt>Total</dt><dd className="font-ui">{rs(subtotal + delivery)}</dd>
               </div>
             </dl>
-            <button type="button" className="btn solid mt-6 w-full" onClick={() => shop.go("checkout")}>
+            <button type="button" className="btn solid mt-6 w-full" onClick={shop.startCartCheckout}>
               Proceed to Checkout
             </button>
             <button type="button" className="btn mt-3 w-full" onClick={() => shop.go("catalogue")}>Continue Shopping</button>
@@ -1652,9 +1664,9 @@ function WishlistPage() {
   );
 }
 
-function AuthPage() {
+function AuthPage({ initialMode }: { initialMode: "signin" | "create" }) {
   const shop = useShop();
-  const [mode, setMode] = useState<"signin" | "create">("signin");
+  const [mode, setMode] = useState(initialMode);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -1749,7 +1761,7 @@ function CheckoutPage() {
   const place = useMutation({
     mutationFn: () => api.placeOrder({
       token: shop.customerToken,
-      items: items.map((i) => ({ bookId: i.bookId, qty: i.qty })),
+      items: lines.map(({ item }) => ({ bookId: item.bookId, qty: item.qty })),
       name, phone, address, area, deliveryLocation, paymentMethod: payment,
     }),
     onSuccess: (res) => shop.onOrderPlaced(res.order, !!shop.buyNow),
@@ -1771,7 +1783,7 @@ function CheckoutPage() {
     <main className="mx-auto w-full max-w-[1100px] px-4 py-7 md:px-8 md:py-10">
       <SectionHead no="—" kicker="Checkout" title={<>Complete your <em className="italic text-[var(--burg)]">order</em></>} />
       {!shop.customer ? (
-        <div className="mx-auto max-w-[640px] border border-[var(--rule2)] bg-[var(--paper3)] p-7 text-center md:p-10">
+        <div className="store-checkout-gate mx-auto max-w-[640px] border border-[var(--rule2)] bg-[var(--paper3)] p-5 text-center sm:p-7 md:p-10">
           <User size={38} className="mx-auto text-[var(--brass)]" aria-hidden="true" />
           <h3 className="font-display mt-4 text-[32px] font-semibold">An account is required to place an order</h3>
           <p className="mx-auto mt-2 max-w-[48ch] text-sm leading-relaxed text-[var(--ink2)]">
@@ -1779,9 +1791,9 @@ function CheckoutPage() {
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <button type="button" className="btn solid" onClick={() => shop.go("auth")}>Sign In</button>
-            <button type="button" className="btn" onClick={() => shop.go("auth")}>Create an Account</button>
+            <button type="button" className="btn" onClick={() => shop.openRegistration()}>Create an Account</button>
           </div>
-          <p className="mt-5 text-sm text-[var(--ink2)]">
+          <p className="store-checkout-total mt-5 text-sm text-[var(--ink2)]">
             {lines.length} item{lines.length === 1 ? "" : "s"} · Total {rs(subtotal + delivery)} including delivery
           </p>
         </div>
@@ -1834,7 +1846,7 @@ function CheckoutPage() {
               {place.isPending ? "Placing Your Order…" : "Place Order"}
             </button>
           </div>
-          <aside className="border border-[var(--rule2)] bg-[var(--paper3)] p-5" aria-label="Order summary">
+          <aside className="store-order-summary border border-[var(--rule2)] bg-[var(--paper3)] p-5" aria-label="Order summary">
             <h4 className="font-display text-[24px] font-semibold">Order Summary</h4>
             <ul className="mt-4 divide-y divide-[var(--rule)]">
               {lines.map(({ item, book }) => (
@@ -2040,7 +2052,7 @@ function AccountPage() {
         <p className="mt-2 text-[var(--ink2)]">Your orders, order history, returns, wishlist and cart live here.</p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <button type="button" className="btn solid" onClick={() => shop.go("auth")}>Sign In</button>
-          <button type="button" className="btn" onClick={() => shop.go("auth")}>Create an Account</button>
+          <button type="button" className="btn" onClick={() => shop.openRegistration()}>Create an Account</button>
         </div>
       </main>
     );
@@ -2191,7 +2203,7 @@ function AccountPage() {
                   <p className="text-sm text-[var(--ink2)]">{cartCount} item(s) in your cart.</p>
                   <div className="mt-4 flex flex-wrap gap-3">
                     <button type="button" className="btn solid" onClick={() => shop.go("cart")}>Open Cart</button>
-                    <button type="button" className="btn" onClick={() => shop.go("checkout")}>Proceed to Checkout</button>
+                    <button type="button" className="btn" onClick={shop.startCartCheckout}>Proceed to Checkout</button>
                   </div>
                 </div>}
           </div>

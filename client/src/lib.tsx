@@ -243,13 +243,13 @@ export function BookCard({ book, wished, onOpen, onAdd, onWish }: {
         )}
       </div>
       <div className="store-book-meta flex min-w-0 flex-1 flex-col px-2.5 pb-2.5 pt-2 sm:px-3 sm:pb-3 sm:pt-2.5">
-        <p className="min-h-[2.4em] break-words font-ui text-[8px] font-semibold uppercase leading-[1.45] tracking-[.12em] text-[var(--brass)] sm:min-h-[2.9em] sm:text-[9px] sm:leading-[1.55] sm:tracking-[.14em]">{book.categoryName}</p>
+        <p className="store-book-category min-h-[2.4em] break-words font-ui text-[8px] font-semibold uppercase leading-[1.45] tracking-[.12em] text-[var(--brass)] sm:min-h-[2.9em] sm:text-[9px] sm:leading-[1.55] sm:tracking-[.14em]">{book.categoryName}</p>
         <button type="button" onClick={onOpen} className="mt-0.5 text-left sm:mt-1">
           <h4 className="font-display line-clamp-2 min-h-[2.2em] break-words text-[15px] font-semibold leading-[1.12] sm:min-h-[2.3em] sm:text-[19px] sm:leading-[1.15]">{book.title}</h4>
         </button>
         {book.author && <p className="mt-0.5 line-clamp-1 break-words text-[11.5px] italic text-[var(--ink2)] sm:text-[12.5px]">{book.author}</p>}
-        <p className={`label-sm mt-1 text-[8.5px] tracking-[.14em] sm:mt-1.5 sm:text-[9px] sm:tracking-[.18em] ${out ? "text-[var(--burg)]" : "text-[var(--brass)]"}`}>{stockLabel(book)}</p>
-        <div className="mt-auto pt-2 sm:pt-2.5">
+        <p className={`store-book-stock label-sm mt-1 text-[8.5px] tracking-[.14em] sm:mt-1.5 sm:text-[9px] sm:tracking-[.18em] ${out ? "text-[var(--burg)]" : "text-[var(--brass)]"}`}>{stockLabel(book)}</p>
+        <div className="store-book-pricing mt-auto pt-2 sm:pt-2.5">
           <p className="flex flex-wrap items-baseline gap-x-2 sm:min-h-[26px]">
             <span className="font-display text-[17px] font-bold leading-none text-[var(--burg)] sm:text-[20px]">{rs(book.price)}</span>
             {book.compareAtPrice != null && book.compareAtPrice > book.price && (
