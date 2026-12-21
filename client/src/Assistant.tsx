@@ -1,4 +1,4 @@
-// Ask Assistant — floating store assistant on every storefront page,
+// Ask Assistant — store assistant on every storefront page,
 // like YOUR JEWEL HOUSE. Answers come from the live store data already
 // loaded by the app (books, categories, prices, stock, settings, own
 // orders), so suggested books show real price/stock with View and
@@ -62,9 +62,8 @@ export function AskAssistant({ ctx, onOpenBook, onAdd, onGo }: {
     <>
       {!open && (
         <button type="button" onClick={() => setOpen(true)} aria-label="Open Ask Assistant"
-          className="fixed bottom-3 right-3 z-[85] flex min-h-[40px] items-center gap-1.5 border border-[var(--brass2)] bg-[var(--burg-solid)] px-3 py-2 font-ui text-[10px] font-bold uppercase tracking-[.1em] text-[#fbf7ee] shadow-[0_10px_30px_rgba(42,29,24,.35)] transition hover:bg-[var(--burg2)] sm:bottom-6 sm:right-6 sm:min-h-[52px] sm:gap-2 sm:px-4 sm:py-3 sm:text-[12px] sm:tracking-[.14em] pb-safe">
-          <MessageCircle size={19} aria-hidden="true" className="h-[15px] w-[15px] sm:h-[19px] sm:w-[19px]" />
-          Ask Assistant
+          title="Ask Assistant" className="assistant-launcher">
+          <MessageCircle size={19} aria-hidden="true" className="h-5 w-5" />
         </button>
       )}
       {open && (

@@ -105,7 +105,7 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
   return (
     <label className="flex min-h-[44px] cursor-pointer items-center gap-3 font-ui text-sm font-medium">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)}
-        aria-label={label} className="h-5 w-5 accent-[#5e1f26]" />
+        aria-label={label} className="h-5 w-5 accent-[var(--burg)]" />
       {label}
     </label>
   );

@@ -264,7 +264,18 @@ export function App() {
           />
         ) : (
           <>
-            <Header />
+            <Header>
+              <AskAssistant
+                ctx={{
+                  settings: data.settings, categories: data.categories, books: data.books,
+                  orders: ordersQuery.data?.orders ?? [], signedIn: !!customer,
+                  cartCount: cart.reduce((n, i) => n + i.qty, 0),
+                }}
+                onOpenBook={(id) => { setSelectedBookId(id); setView("book"); }}
+                onAdd={(book) => addToCart(book)}
+                onGo={(v) => setView(v)}
+              />
+            </Header>
             {view === "home" && <Home />}
             {view === "about" && <AboutPage />}
             {view === "catalogue" && <CataloguePage />}
@@ -276,16 +287,6 @@ export function App() {
             {view === "account" && <AccountPage />}
             {view === "confirmation" && <ConfirmationPage />}
             <Footer />
-            <AskAssistant
-              ctx={{
-                settings: data.settings, categories: data.categories, books: data.books,
-                orders: ordersQuery.data?.orders ?? [], signedIn: !!customer,
-                cartCount: cart.reduce((n, i) => n + i.qty, 0),
-              }}
-              onOpenBook={(id) => { setSelectedBookId(id); setView("book"); }}
-              onAdd={(book) => addToCart(book)}
-              onGo={(v) => setView(v)}
-            />
           </>
         )}
         {notice && (
@@ -376,7 +377,7 @@ function AnnouncementBar({ message }: { message: string }) {
   );
 }
 
-function Header() {
+function Header({ children }: { children: React.ReactNode }) {
   const shop = useShop();
   const { data, cart, wishlist, customer } = shop;
   const s = data.settings;
@@ -432,9 +433,9 @@ function Header() {
   }
 
   const searchBox = (id: string, inDrawer = false) => (
-    <label className="flex min-h-[48px] flex-1 items-center gap-2 border border-[var(--rule2)] bg-[var(--paper3)] px-3" htmlFor={id}>
+    <label className="store-search flex min-h-[48px] min-w-0 flex-1 items-center gap-2 border border-[var(--rule2)] bg-[var(--paper3)] px-3" htmlFor={id}>
       <Search size={17} className="shrink-0 text-[var(--burg)]" aria-hidden="true" />
-      <input id={id} type="search" value={shop.search} placeholder="Search books by title or author…"
+      <input id={id} type="search" value={shop.search} placeholder="Search title or author…"
         aria-label="Search books"
         className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:italic placeholder:text-[var(--placeholder)]"
         onChange={(e) => {
@@ -472,7 +473,7 @@ function Header() {
     <header className="store-header relative z-[60] bg-[var(--paper)] pt-safe md:sticky md:top-0">
       {s.announcement && <AnnouncementBar message={s.announcement} />}
       <div className="border-b border-[var(--rule)]">
-        <div className="mx-auto flex max-w-[1320px] items-center gap-2 px-3 py-3 md:gap-5 md:px-8">
+        <div className="store-masthead mx-auto flex max-w-[1320px] items-center gap-2 px-3 py-3 md:gap-4 md:px-8">
           <button type="button" aria-label="Open menu" aria-expanded={drawerOpen}
             className="grid min-h-[48px] min-w-[44px] place-items-center text-[var(--burg)] md:hidden"
             onClick={() => setDrawerOpen(true)}>
@@ -484,8 +485,8 @@ function Header() {
               ? <img src={s.logoUrl} alt={s.storeName} className="h-12 w-auto max-w-[150px] object-contain" />
               : (
                 <>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--brass2)] font-display text-[16px] font-bold text-[var(--burg)] md:h-12 md:w-12">KLR</span>
-                  <span className="hidden min-w-0 leading-tight sm:block">
+                  <span className="publisher-mark grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--brass2)] font-display text-[16px] font-bold text-[var(--burg)] md:h-12 md:w-12">KLR</span>
+                  <span className="hidden min-w-0 leading-tight sm:block md:hidden lg:block">
                     <span className="font-display block whitespace-nowrap text-[20px] font-bold leading-tight tracking-[.03em] md:text-[24px]">
                       <span className="text-[var(--burg)]">KLR</span> LAW PUBLICATIONS
                     </span>
@@ -500,8 +501,9 @@ function Header() {
             {navLink("About Us", () => shop.go("about"), shop.view === "about")}
             {navLink("My Orders", () => goAccount("orders"))}
           </div>
-          <div className="hidden max-w-[440px] flex-1 md:flex">{searchBox("search-desktop")}</div>
+          <div className="hidden min-w-0 max-w-[440px] flex-1 md:flex">{searchBox("search-desktop")}</div>
           <div className="ml-auto flex shrink-0 items-center">
+            {children}
             <ThemeToggle theme={shop.theme} toggleTheme={shop.toggleTheme} />
             {iconBtn(customer ? "My Account" : "Sign In",
               customer ? `My account (${customer.name})` : "Sign in or create an account",
@@ -1022,7 +1024,7 @@ function FilterPanel({ onDone }: { onDone?: () => void }) {
           <input type="range" min={0} max={priceCeiling} step={100}
             value={shop.maxPrice > 0 ? shop.maxPrice : priceCeiling}
             aria-label="Maximum price in rupees"
-            className="mt-2 min-h-[44px] w-full accent-[#5e1f26]"
+            className="mt-2 min-h-[44px] w-full accent-[var(--burg)]"
             onChange={(e) => {
               const v = Number(e.target.value);
               shop.setMaxPrice(v >= priceCeiling ? 0 : v);
@@ -1064,10 +1066,10 @@ function CatalogueLayout() {
       </aside>
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex min-h-[48px] min-w-[min(220px,100%)] flex-1 items-center gap-2 border border-[var(--rule2)] bg-[var(--paper3)] px-3" htmlFor="catalogue-search">
+          <label className="store-search flex min-h-[48px] min-w-[min(220px,100%)] flex-1 items-center gap-2 border border-[var(--rule2)] bg-[var(--paper3)] px-3" htmlFor="catalogue-search">
             <Search size={17} className="shrink-0 text-[var(--burg)]" aria-hidden="true" />
             <input id="catalogue-search" type="search" value={shop.search} aria-label="Search the catalogue"
-              placeholder="Search the catalogue — title or author…"
+              placeholder="Search title or author…"
               className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:italic placeholder:text-[var(--placeholder)]"
               onChange={(e) => shop.setSearch(e.target.value)} />
           </label>
@@ -1160,7 +1162,7 @@ function Home() {
       <section className="publisher-hero" aria-labelledby="publisher-headline">
         <div className="publisher-hero-inner">
           <div className="publisher-hero-copy">
-            <h1 id="publisher-headline" className="font-display"><AccentHeading text={s.heroHeading} accent="legal knowledge accessible." /></h1>
+            <h1 id="publisher-headline" className="font-display"><AccentHeading text={s.heroHeading} accent="accessible." /></h1>
             <p>{s.heroText}</p>
             <div className="publisher-hero-actions">
               <button type="button" className="btn solid" onClick={() => shop.go("catalogue")}>
@@ -1190,7 +1192,7 @@ function Home() {
       </section>
 
       {/* Publisher facts — one horizontal strip below the hero */}
-      <div className="border-y border-[var(--rule)] bg-[var(--paper2)]">
+      <div className="publisher-facts border-y border-[var(--rule)] bg-[var(--paper2)]">
         <dl className="mx-auto grid max-w-[1320px] grid-cols-2 gap-px bg-[var(--rule)] lg:grid-cols-4">
           {[
             ["Established", "1982"],
@@ -1506,7 +1508,7 @@ function BookDetail() {
             <button type="button" className="btn small" aria-pressed={wished}
               aria-label={wished ? `Remove ${book.title} from wishlist` : `Add ${book.title} to wishlist`}
               onClick={() => shop.toggleWish(book)}>
-              <Heart size={15} fill={wished ? "#5e1f26" : "none"} /> {wished ? "Saved" : "Wishlist"}
+              <Heart size={15} fill={wished ? "currentColor" : "none"} /> {wished ? "Saved" : "Wishlist"}
             </button>
           </div>
         </div>
@@ -1527,7 +1529,7 @@ function BookDetail() {
         <button type="button" className="btn small px-3" aria-pressed={wished}
           aria-label={wished ? `Remove ${book.title} from wishlist` : `Add ${book.title} to wishlist`}
           onClick={() => shop.toggleWish(book)}>
-          <Heart size={16} fill={wished ? "#5e1f26" : "none"} />
+          <Heart size={16} fill={wished ? "currentColor" : "none"} />
         </button>
       </div>
       <div className="mt-6 grid items-start gap-6 border-t border-[var(--rule)] pt-5 md:grid-cols-[minmax(0,1fr)_300px] md:gap-10">
@@ -1826,7 +1828,7 @@ function CheckoutPage() {
             <div className="mt-4 space-y-3">
               <label className={`flex min-h-[56px] items-center gap-3 border px-4 py-3 ${s.codEnabled ? "cursor-pointer border-[var(--rule2)] bg-[var(--field-bg)]" : "border-[var(--rule)] opacity-55"}`}>
                 <input type="radio" name="payment" value="cod" checked={payment === "cod"} disabled={!s.codEnabled}
-                  onChange={() => setPayment("cod")} className="h-5 w-5 accent-[#5e1f26]" aria-label="Cash on Delivery" />
+                  onChange={() => setPayment("cod")} className="h-5 w-5 accent-[var(--burg)]" aria-label="Cash on Delivery" />
                 <span>
                   <span className="block font-ui text-sm font-bold">Cash on Delivery</span>
                   <span className="block text-sm text-[var(--ink2)]">{s.codEnabled ? "Pay in cash when your books are delivered." : "Not available right now."}</span>
@@ -1834,7 +1836,7 @@ function CheckoutPage() {
               </label>
               <label className={`flex min-h-[56px] items-center gap-3 border px-4 py-3 ${s.onlinePaymentEnabled ? "cursor-pointer border-[var(--rule2)] bg-[var(--field-bg)]" : "border-[var(--rule)] opacity-55"}`}>
                 <input type="radio" name="payment" value="online" checked={payment === "online"} disabled={!s.onlinePaymentEnabled}
-                  onChange={() => setPayment("online")} className="h-5 w-5 accent-[#5e1f26]" aria-label="Online Payment" />
+                  onChange={() => setPayment("online")} className="h-5 w-5 accent-[var(--burg)]" aria-label="Online Payment" />
                 <span>
                   <span className="block font-ui text-sm font-bold">Online Payment {!s.onlinePaymentEnabled && <span className="label-sm ml-1 bg-[var(--paper2)] px-2 py-0.5 text-[var(--burg)]">Coming soon</span>}</span>
                   <span className="block text-sm text-[var(--ink2)]">{s.onlinePaymentEnabled ? "Pay online for this order." : "Online payment is not connected yet, so it cannot be selected."}</span>

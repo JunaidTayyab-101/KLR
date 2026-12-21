@@ -169,12 +169,12 @@ export function Seal({ size = 260 }: { size?: number }) {
     <svg className="klr-seal" viewBox="0 0 300 300" role="img" aria-label="KLR Law Publications seal, established 1982" style={{ width: size, maxWidth: "72vw", height: "auto" }}>
       <defs><path id="klr-circ" d="M150,150 m-118,0 a118,118 0 1,1 236,0 a118,118 0 1,1 -236,0" /></defs>
       <circle cx="150" cy="150" r="146" fill="none" stroke="#8a6a24" strokeWidth="1.5" />
-      <circle cx="150" cy="150" r="138" fill="none" stroke="#5e1f26" strokeWidth="1" />
+      <circle cx="150" cy="150" r="138" fill="none" stroke="#153650" strokeWidth="1" />
       <circle cx="150" cy="150" r="92" fill="none" stroke="#8a6a24" strokeWidth="1" />
-      <text fontFamily="Libre Franklin, sans-serif" fontSize="15" fontWeight="600" letterSpacing="4.2" fill="#5e1f26">
+      <text fontFamily="Libre Franklin, sans-serif" fontSize="15" fontWeight="600" letterSpacing="4.2" fill="#153650">
         <textPath href="#klr-circ">KLR LAW PUBLICATIONS · ESTABLISHED 1982 · CIVIL &amp; CRIMINAL LAW ·</textPath>
       </text>
-      <text x="150" y="138" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontSize="62" fontWeight="700" fill="#5e1f26" letterSpacing="4">KLR</text>
+      <text x="150" y="138" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontSize="62" fontWeight="700" fill="#153650" letterSpacing="4">KLR</text>
       <line x1="102" y1="158" x2="198" y2="158" stroke="#b08d3e" strokeWidth="1.5" />
       <text x="150" y="186" textAnchor="middle" fontFamily="Libre Franklin, sans-serif" fontSize="11" letterSpacing="5" fill="#57453c">LAW PUBLISHERS</text>
       <text x="150" y="214" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontSize="20" fontStyle="italic" fill="#7d5f1d">1982</text>
@@ -234,7 +234,7 @@ export function BookCard({ book, wished, onOpen, onAdd, onWish }: {
         <button type="button" onClick={onWish} aria-pressed={wished}
           aria-label={wished ? `Remove ${book.title} from wishlist` : `Add ${book.title} to wishlist`}
           className="store-book-wish absolute right-1.5 top-1.5 grid h-10 w-10 place-items-center border border-[var(--rule2)] bg-[var(--paper3)] text-[var(--burg)]">
-          <Heart size={16} fill={wished ? "#5e1f26" : "none"} />
+          <Heart size={16} fill={wished ? "currentColor" : "none"} />
         </button>
         {(book.latest || book.featured) && (
           <span className="label-sm absolute left-0 top-2 bg-[var(--burg-solid)] px-2 py-1 text-[9px] text-[#fbf7ee]">
