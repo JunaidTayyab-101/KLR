@@ -233,13 +233,15 @@ input, select, textarea { font-size: 16px; }
 .publication-index-link:hover > span:last-child { background: var(--burg-solid); color: var(--on-burg); }
 .store-book-card { border-radius: 9px; overflow: hidden; min-width: 0; transition: border-color .2s, box-shadow .2s; }
 .store-book-card:focus-within { border-color: var(--burg); }
-.store-book-cover { background: var(--paper2); padding: 6px; }
-.store-book-cover button:first-child { padding: 8% 10%; }
+.store-book-cover { background: var(--paper2); }
+.store-book-open { padding: 36px 12px 10px; }
+.store-book-open:has(img) { aspect-ratio: 1.1; max-height: 245px; padding-top: 14px; }
+.store-book-open:focus-visible, .store-book-wish:focus-visible { outline-offset: -3px; }
 .store-book-cover img { object-fit: contain; filter: drop-shadow(2px 5px 5px rgb(10 28 45 / .22)); transition: transform .24s ease-out; }
-.store-book-wish { width: 44px; height: 44px; border-radius: 50%; }
-.store-book-wish[aria-pressed="true"] { background: var(--paper2); }
-.store-book-meta { padding: clamp(12px, 1.3vw, 20px); }
-.store-book-meta h4 { font-size: clamp(18px, 1.65vw, 24px); font-weight: 700; }
+.store-book-wish { width: 44px; height: 44px; cursor: pointer; }
+.store-book-wish:hover { color: var(--brass); }
+.store-book-meta { padding: clamp(9px, 1vw, 14px); }
+.store-book-meta h4 { font-size: clamp(17px, 1.5vw, 22px); font-weight: 700; }
 .store-book-pricing .font-display { font: 700 clamp(15px, 1.2vw, 18px)/1.3 var(--sans); }
 .store-book-cover .label-sm { border-radius: 0 3px 3px 0; letter-spacing: .1em; }
 .store-book-card .btn.card-add-btn { font-size: clamp(10px, 1.1vw, 12px); letter-spacing: .035em; min-height: 44px; }
@@ -248,7 +250,6 @@ input, select, textarea { font-size: 16px; }
   .publisher-hero-copy { padding-left: max(32px, calc((min(100vw, 1680px) - 1256px) / 2)); }
   .publisher-hero-visual img { position: absolute; inset: 0; height: 100%; }
   .publication-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .store-book-cover { padding: 10px; }
 }
 @media (max-width: 479px) {
   .publisher-hero-actions { gap: 8px; margin-top: 22px; }
@@ -433,8 +434,8 @@ input, select, textarea { font-size: 16px; }
   line-height: 1.45;
 }
 .store-book-pricing { margin-top: auto; }
-.store-book-pricing > p { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--rule); }
-.store-book-pricing .card-add-btn { margin-top: 10px; }
+.store-book-pricing > p { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--rule); }
+.store-book-pricing .card-add-btn { margin-top: 6px; }
 
 .store-order-summary,
 .store-checkout-gate {

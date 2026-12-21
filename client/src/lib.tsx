@@ -228,29 +228,29 @@ export function BookCard({ book, wished, onOpen, onAdd, onWish }: {
   return (
     <article className="store-book-card group flex h-full flex-col border border-[var(--rule)] bg-[var(--paper3)]">
       <div className="store-book-cover relative">
-        <button type="button" onClick={onOpen} aria-label={`View ${book.title}`} className="block aspect-[7/8.6] w-full cursor-pointer overflow-hidden p-0 sm:aspect-[7/10]">
+        <button type="button" onClick={onOpen} aria-label={`View ${book.title}`} className="store-book-open block w-full cursor-pointer overflow-hidden">
           <BookCover book={book} />
         </button>
         <button type="button" onClick={onWish} aria-pressed={wished}
           aria-label={wished ? `Remove ${book.title} from wishlist` : `Add ${book.title} to wishlist`}
-          className="store-book-wish absolute right-1.5 top-1.5 grid h-10 w-10 place-items-center border border-[var(--rule2)] bg-[var(--paper3)] text-[var(--burg)]">
-          <Heart size={16} fill={wished ? "currentColor" : "none"} />
+          className="store-book-wish absolute right-0 top-0 grid place-items-center text-[var(--burg)]">
+          <Heart size={19} fill={wished ? "currentColor" : "none"} />
         </button>
         {(book.latest || book.featured) && (
-          <span className="label-sm absolute left-0 top-2 bg-[var(--burg-solid)] px-2 py-1 text-[9px] text-[#fbf7ee]">
+          <span className="label-sm pointer-events-none absolute left-0 top-2 bg-[var(--burg-solid)] px-2 py-1 text-[9px] text-[#fbf7ee]">
             {book.latest ? "Latest" : "Featured"}
           </span>
         )}
       </div>
-      <div className="store-book-meta flex min-w-0 flex-1 flex-col px-2.5 pb-2.5 pt-2 sm:px-3 sm:pb-3 sm:pt-2.5">
-        <p className="store-book-category min-h-[2.4em] break-words font-ui text-[8px] font-semibold uppercase leading-[1.45] tracking-[.12em] text-[var(--brass)] sm:min-h-[2.9em] sm:text-[9px] sm:leading-[1.55] sm:tracking-[.14em]">{book.categoryName}</p>
+      <div className="store-book-meta flex min-w-0 flex-1 flex-col">
+        <p className="store-book-category break-words font-ui text-[8px] font-semibold uppercase leading-[1.45] tracking-[.12em] text-[var(--brass)] sm:text-[9px] sm:leading-[1.55] sm:tracking-[.14em]">{book.categoryName}</p>
         <button type="button" onClick={onOpen} className="mt-0.5 text-left sm:mt-1">
-          <h4 className="font-display line-clamp-2 min-h-[2.2em] break-words text-[15px] font-semibold leading-[1.12] sm:min-h-[2.3em] sm:text-[19px] sm:leading-[1.15]">{book.title}</h4>
+          <h4 className="font-display line-clamp-2 break-words text-[15px] font-semibold leading-[1.12] sm:text-[19px] sm:leading-[1.15]">{book.title}</h4>
         </button>
         {book.author && <p className="mt-0.5 line-clamp-1 break-words text-[11.5px] italic text-[var(--ink2)] sm:text-[12.5px]">{book.author}</p>}
         <p className={`store-book-stock label-sm mt-1 text-[8.5px] tracking-[.14em] sm:mt-1.5 sm:text-[9px] sm:tracking-[.18em] ${out ? "text-[var(--burg)]" : "text-[var(--brass)]"}`}>{stockLabel(book)}</p>
-        <div className="store-book-pricing mt-auto pt-2 sm:pt-2.5">
-          <p className="flex flex-wrap items-baseline gap-x-2 sm:min-h-[26px]">
+        <div className="store-book-pricing">
+          <p className="flex flex-wrap items-baseline gap-x-2">
             <span className="font-display text-[17px] font-bold leading-none text-[var(--burg)] sm:text-[20px]">{rs(book.price)}</span>
             {book.compareAtPrice != null && book.compareAtPrice > book.price && (
               <span className="text-[11px] text-[var(--ink2)] line-through sm:text-xs">{rs(book.compareAtPrice)}</span>
